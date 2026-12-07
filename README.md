@@ -103,6 +103,10 @@ The default needs no sign-in. A person who prefers their own account can press *
 
 Tested so far: the call and reply handling, from Node with a no-charge model. The paid model path and the sign-in redirect need a hosted address and an account with credits, and are checked on the live link.
 
+## Cost: what we tried and kept
+
+Every token trick we could think of was measured, not assumed: instructions in Chinese, answering with piece numbers instead of quotes, letting rules settle decisions first, prompt caching, compact replies. Full table in [tests/ABLATION.md](tests/ABLATION.md). Chinese and caching saved nothing on this model, and the tricks that did save tokens cost accuracy. So the default stays the most accurate format at about Rs 17 per 1,000 briefs. Zero-cost paths are the built-in rules and the person's own AI account.
+
 ## Limits
 
 - Hours are planning estimates for one freelancer, not measurements. They are shown as estimates and every figure is editable.

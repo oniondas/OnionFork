@@ -1,0 +1,96 @@
+{
+ "reference": "claude-opus-5-5, full prompt",
+ "results": [
+  {
+   "name": "A. JSON with copied quotes (current)",
+   "agreement": 0.8184615384615385,
+   "confirmedRecall": 0.7323943661971831,
+   "confirmedPrecision": 0.8813559322033898,
+   "fails": 0,
+   "inTokens": 890,
+   "outTokens": 207,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00019231666666666666,
+   "p50ms": 1216
+  },
+  {
+   "name": "B. Piece numbers, coded lines",
+   "agreement": 0.7507692307692307,
+   "confirmedRecall": 0.5492957746478874,
+   "confirmedPrecision": 0.78,
+   "fails": 0,
+   "inTokens": 655,
+   "outTokens": 117,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00012421333333333335,
+   "p50ms": 886
+  },
+  {
+   "name": "C. As B, instructions in Chinese",
+   "agreement": 0.76,
+   "confirmedRecall": 0.6056338028169014,
+   "confirmedPrecision": 0.7543859649122807,
+   "fails": 0,
+   "inTokens": 661,
+   "outTokens": 95,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00011376333333333332,
+   "p50ms": 879
+  },
+  {
+   "name": "D. As B, rules settle what they can first",
+   "agreement": 0.7661538461538462,
+   "confirmedRecall": 0.8450704225352113,
+   "confirmedPrecision": 0.6896551724137931,
+   "fails": 0,
+   "inTokens": 636,
+   "outTokens": 84,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00010539666666666667,
+   "p50ms": 910
+  },
+  {
+   "name": "F. Piece numbers, coded lines, full instructions",
+   "agreement": 0.6461538461538462,
+   "confirmedRecall": 0.5211267605633803,
+   "confirmedPrecision": 0.7872340425531915,
+   "fails": 0,
+   "inTokens": 759,
+   "outTokens": 127,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00013936333333333333,
+   "p50ms": 1009
+  },
+  {
+   "name": "G. Same instructions, quotes kept, compact lines, no summary",
+   "agreement": 0.796923076923077,
+   "confirmedRecall": 0.6901408450704225,
+   "confirmedPrecision": 0.8448275862068966,
+   "fails": 0,
+   "inTokens": 852,
+   "outTokens": 133,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00015153333333333332,
+   "p50ms": 934
+  },
+  {
+   "name": "E. As B, instructions marked for caching",
+   "agreement": 0.76,
+   "confirmedRecall": 0.5915492957746479,
+   "confirmedPrecision": 0.75,
+   "fails": 0,
+   "inTokens": 655,
+   "outTokens": 97,
+   "cacheReadTokens": 0,
+   "usdPerBrief": 0.00011386333333333334,
+   "p50ms": 859
+  }
+ ],
+ "instructionTokens": {
+  "current": 504,
+  "coded_en": 218,
+  "coded_zh": 226,
+  "coded_full": 322,
+  "compact": 466
+ }
+}
