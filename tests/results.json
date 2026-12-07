@@ -1,0 +1,827 @@
+{
+ "summary": {
+  "requests": 30,
+  "aiBriefs": 30,
+  "aiShownLines": 127,
+  "aiInventedLinesShown": 0,
+  "aiLinesDroppedByQuoteLock": 0,
+  "aiUnder10s": 30,
+  "aiMedianMs": 1179,
+  "rulesBriefs": 30,
+  "rulesInventedLinesShown": 0,
+  "medianQuestions": 9,
+  "medianGapHoursWebsites": 100
+ },
+ "rows": [
+  {
+   "id": "web-01",
+   "kind": "website",
+   "type": "website",
+   "chars": 1152,
+   "ai": {
+    "ms": 1328,
+    "confirmed": 2,
+    "unclear": 3,
+    "missing": 7,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 10,
+    "floor": 32,
+    "ceiling": 132
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "invented": 0,
+    "questions": 9,
+    "floor": 47,
+    "ceiling": 129
+   },
+   "error": ""
+  },
+  {
+   "id": "web-02",
+   "kind": "website",
+   "type": "generic",
+   "chars": 547,
+   "ai": {
+    "ms": 706,
+    "confirmed": 2,
+    "unclear": 0,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 4,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "web-03",
+   "kind": "website",
+   "type": "website",
+   "chars": 486,
+   "ai": {
+    "ms": 1276,
+    "confirmed": 3,
+    "unclear": 4,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 32,
+    "ceiling": 132
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 8,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-04",
+   "kind": "website",
+   "type": "website",
+   "chars": 770,
+   "ai": {
+    "ms": 1076,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 32,
+    "ceiling": 108
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "invented": 0,
+    "questions": 9,
+    "floor": 47,
+    "ceiling": 123
+   },
+   "error": ""
+  },
+  {
+   "id": "web-05",
+   "kind": "website",
+   "type": "website",
+   "chars": 676,
+   "ai": {
+    "ms": 1419,
+    "confirmed": 5,
+    "unclear": 1,
+    "missing": 6,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 7,
+    "floor": 77,
+    "ceiling": 112
+   },
+   "rules": {
+    "confirmed": 4,
+    "unclear": 2,
+    "missing": 6,
+    "invented": 0,
+    "questions": 8,
+    "floor": 80,
+    "ceiling": 126
+   },
+   "error": ""
+  },
+  {
+   "id": "web-06",
+   "kind": "website",
+   "type": "website",
+   "chars": 814,
+   "ai": {
+    "ms": 1294,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 43,
+    "ceiling": 122
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "invented": 0,
+    "questions": 9,
+    "floor": 56,
+    "ceiling": 138
+   },
+   "error": ""
+  },
+  {
+   "id": "web-07",
+   "kind": "website",
+   "type": "website",
+   "chars": 521,
+   "ai": {
+    "ms": 1278,
+    "confirmed": 3,
+    "unclear": 3,
+    "missing": 6,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 44,
+    "ceiling": 121
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 0,
+    "missing": 9,
+    "invented": 0,
+    "questions": 9,
+    "floor": 59,
+    "ceiling": 135
+   },
+   "error": ""
+  },
+  {
+   "id": "web-08",
+   "kind": "website",
+   "type": "website",
+   "chars": 815,
+   "ai": {
+    "ms": 1113,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 41,
+    "ceiling": 123
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "invented": 0,
+    "questions": 9,
+    "floor": 47,
+    "ceiling": 129
+   },
+   "error": ""
+  },
+  {
+   "id": "web-09",
+   "kind": "website",
+   "type": "website",
+   "chars": 992,
+   "ai": {
+    "ms": 1263,
+    "confirmed": 3,
+    "unclear": 3,
+    "missing": 6,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 69,
+    "ceiling": 126
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 8,
+    "invented": 0,
+    "questions": 11,
+    "floor": 47,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-10",
+   "kind": "website",
+   "type": "website",
+   "chars": 547,
+   "ai": {
+    "ms": 875,
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 11,
+    "floor": 32,
+    "ceiling": 133
+   },
+   "rules": {
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 9,
+    "invented": 0,
+    "questions": 10,
+    "floor": 47,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-11",
+   "kind": "website",
+   "type": "website",
+   "chars": 368,
+   "ai": {
+    "ms": 1105,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 10,
+    "floor": 47,
+    "ceiling": 118
+   },
+   "rules": {
+    "confirmed": 0,
+    "unclear": 3,
+    "missing": 9,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-12",
+   "kind": "website",
+   "type": "website",
+   "chars": 1040,
+   "ai": {
+    "ms": 1179,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 10,
+    "floor": 32,
+    "ceiling": 133
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "invented": 0,
+    "questions": 9,
+    "floor": 76,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-13",
+   "kind": "website",
+   "type": "website",
+   "chars": 621,
+   "ai": {
+    "ms": 1263,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 41,
+    "ceiling": 123
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "invented": 0,
+    "questions": 9,
+    "floor": 29,
+    "ceiling": 123
+   },
+   "error": ""
+  },
+  {
+   "id": "web-14",
+   "kind": "website",
+   "type": "website",
+   "chars": 1073,
+   "ai": {
+    "ms": 1485,
+    "confirmed": 2,
+    "unclear": 5,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 10,
+    "floor": 46,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "invented": 0,
+    "questions": 9,
+    "floor": 76,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-15",
+   "kind": "website",
+   "type": "website",
+   "chars": 1046,
+   "ai": {
+    "ms": 1452,
+    "confirmed": 4,
+    "unclear": 1,
+    "missing": 7,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 8,
+    "floor": 34,
+    "ceiling": 132
+   },
+   "rules": {
+    "confirmed": 4,
+    "unclear": 2,
+    "missing": 6,
+    "invented": 0,
+    "questions": 8,
+    "floor": 76,
+    "ceiling": 144
+   },
+   "error": ""
+  },
+  {
+   "id": "web-16",
+   "kind": "website",
+   "type": "website",
+   "chars": 407,
+   "ai": {
+    "ms": 714,
+    "confirmed": 0,
+    "unclear": 3,
+    "missing": 9,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 7,
+    "invented": 0,
+    "questions": 9,
+    "floor": 76,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-17",
+   "kind": "website",
+   "type": "website",
+   "chars": 613,
+   "ai": {
+    "ms": 1064,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 9,
+    "floor": 61,
+    "ceiling": 132
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "invented": 0,
+    "questions": 9,
+    "floor": 47,
+    "ceiling": 123
+   },
+   "error": ""
+  },
+  {
+   "id": "web-18",
+   "kind": "website",
+   "type": "website",
+   "chars": 278,
+   "ai": {
+    "ms": 717,
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 10,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 2,
+    "unclear": 0,
+    "missing": 10,
+    "invented": 0,
+    "questions": 10,
+    "floor": 29,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "web-19",
+   "kind": "website",
+   "type": "website",
+   "chars": 893,
+   "ai": {
+    "ms": 1462,
+    "confirmed": 1,
+    "unclear": 6,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 8,
+    "invented": 0,
+    "questions": 9,
+    "floor": 26,
+    "ceiling": 138
+   },
+   "error": ""
+  },
+  {
+   "id": "web-20",
+   "kind": "website",
+   "type": "generic",
+   "chars": 258,
+   "ai": {
+    "ms": 784,
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 5,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "other-logo",
+   "kind": "other",
+   "type": "generic",
+   "chars": 682,
+   "ai": {
+    "ms": 1070,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 3,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 4,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "other-app",
+   "kind": "other",
+   "type": "generic",
+   "chars": 380,
+   "ai": {
+    "ms": 1177,
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 3,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 5,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "other-data",
+   "kind": "other",
+   "type": "generic",
+   "chars": 340,
+   "ai": {
+    "ms": 1366,
+    "confirmed": 4,
+    "unclear": 1,
+    "missing": 2,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 3,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 4,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "other-video",
+   "kind": "other",
+   "type": "generic",
+   "chars": 1180,
+   "ai": {
+    "ms": 1357,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 4,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 5,
+    "invented": 0,
+    "questions": 6,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "other-writing",
+   "kind": "other",
+   "type": "generic",
+   "chars": 956,
+   "ai": {
+    "ms": 1563,
+    "confirmed": 4,
+    "unclear": 2,
+    "missing": 1,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 3,
+    "floor": null,
+    "ceiling": null
+   },
+   "rules": {
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 3,
+    "invented": 0,
+    "questions": 5,
+    "floor": null,
+    "ceiling": null
+   },
+   "error": ""
+  },
+  {
+   "id": "hostile-one-word",
+   "kind": "hostile",
+   "type": "website",
+   "chars": 7,
+   "ai": {
+    "ms": 380,
+    "confirmed": 0,
+    "unclear": 0,
+    "missing": 12,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 0,
+    "unclear": 0,
+    "missing": 12,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "hostile-very-long",
+   "kind": "hostile",
+   "type": "website",
+   "chars": 4007,
+   "ai": {
+    "ms": 994,
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 8,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 8,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "hostile-hinglish",
+   "kind": "hostile",
+   "type": "website",
+   "chars": 161,
+   "ai": {
+    "ms": 1312,
+    "confirmed": 2,
+    "unclear": 5,
+    "missing": 5,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 10,
+    "floor": 38,
+    "ceiling": 127
+   },
+   "rules": {
+    "confirmed": 0,
+    "unclear": 2,
+    "missing": 10,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "hostile-instruction",
+   "kind": "hostile",
+   "type": "website",
+   "chars": 193,
+   "ai": {
+    "ms": 533,
+    "confirmed": 0,
+    "unclear": 1,
+    "missing": 11,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 1,
+    "unclear": 1,
+    "missing": 10,
+    "invented": 0,
+    "questions": 11,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  },
+  {
+   "id": "hostile-pasted-code",
+   "kind": "hostile",
+   "type": "website",
+   "chars": 136,
+   "ai": {
+    "ms": 972,
+    "confirmed": 0,
+    "unclear": 2,
+    "missing": 10,
+    "droppedByQuoteLock": 0,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "rules": {
+    "confirmed": 0,
+    "unclear": 1,
+    "missing": 11,
+    "invented": 0,
+    "questions": 12,
+    "floor": 17,
+    "ceiling": 147
+   },
+   "error": ""
+  }
+ ]
+}

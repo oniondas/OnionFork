@@ -1,7 +1,98 @@
 # OnionFork
 
-Paste a vague project request. Get an editable brief that separates what the client confirmed, what is unclear and what is missing, and the questions worth asking first.
+Paste a vague project request. Get an editable brief that separates what the client **confirmed**, what is **unclear** and what is **missing**, shows the two honest sizes the project could be, and lists the questions to ask first.
 
-Built for the We Code Coders CodeElitePune hackathon, Round 2, problem statement BriefReady.
+Built for the We Code Coders CodeElitePune hackathon, Round 2, problem statement BriefReady. Team onion (solo: Shounak Das).
 
 Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10:00 IST. Every file in this repository was written inside that window. The first commit is the empty project template.
+
+![The brief screen](docs/brief.png)
+
+## Try it in 30 seconds
+
+1. Open the live link. There is no sign-in.
+2. Click a sample request, or paste your own and press **Make the brief**.
+3. Edit any line, tick deliverables, then press **Copy brief** or **Copy questions as a message**.
+
+## Core workflow
+
+| What the problem statement asks for | Where it is on the screen |
+|---|---|
+| Paste a vague request | First screen, one text box, three samples |
+| Quoted request | Left column: the request as sent, with the client's words underlined where the brief relies on them |
+| Confirmed, Unclear, Missing | Three groups. Every Confirmed and Unclear line shows the exact words it came from; click the quote to see it in the request |
+| Vague-term flags | Shaded words in the request (131 terms in four groups) |
+| To-be-confirmed fields | Every open line has a field that reads "To be confirmed" until you type the answer |
+| Client questions, prioritised | Ordered by how many hours of uncertainty each answer settles |
+| Deliverables checklist | Tick, edit, add, remove. Open points stay written as "to be confirmed" |
+| Editable | Every line, status, hour figure, question and deliverable. Undo. Edits survive a reload |
+| Copyable | Plain text, Markdown, or only the questions as a ready message |
+| No login | Nothing to sign up for. The brief is kept in your browser only |
+
+## The idea: two honest readings
+
+Other tools turn a vague request into one confident brief, which means the tool has quietly made the client's decisions for them. OnionFork does not choose. For each decision the request leaves open it takes the smallest reasonable answer and the largest reasonable answer, and shows both totals. The sample repair-shop request reads as a 17-hour job or a 147-hour job. The difference between the two is exactly the list of things to ask, so the questions are ranked by the hours each one settles.
+
+## How it works
+
+1. **Checklist.** A fixed list of decisions for the project type (`src/data/checklist.json`). An empty slot is Missing. Nothing is added to fill it.
+2. **Reading.** One call to an AI model returns, for each decision, whether the request states it, touches it vaguely, or says nothing, with a quote (`server/extract.ts`).
+3. **Quote-lock.** Code checks that every quote is a real, unbroken piece of the request. A line that fails is dropped to Missing. The model cannot put words in the client's mouth, because positions are computed by code, never taken from the model (`src/engine/text.ts`, `src/engine/quotelock.ts`).
+4. **Vague words.** A word list marks terms like "modern" or "ASAP" (`src/data/vague.json`).
+5. **Fork.** Open decisions get a smallest and largest reading with hours (`src/data/options.json`, `src/data/effort.json`, `src/engine/fork.ts`).
+6. **Questions.** Sorted by hours settled, then unclear before missing.
+
+Steps 3 to 6 are plain TypeScript running in the browser. The same findings always give the same brief.
+
+## Reliability
+
+- **If the AI call fails, is slow (12 seconds) or is rate-limited**, the page falls back to a rules-only reader (`src/engine/rules.ts`) and says so. A brief always appears.
+- The model reply is validated; a bad reply gets one retry.
+- Input is capped at 6,000 characters. The server limits calls per visitor and per day.
+- Text in the request that tries to instruct the AI is treated as text. It is one of the test cases.
+- The API key exists only in the host's environment settings. Nothing about the request is stored on a server.
+
+### Measured on 30 requests
+
+20 real website job posts picked at random with a fixed seed, 5 posts of other kinds, 5 hostile inputs. Full table in [tests/RESULTS.md](tests/RESULTS.md); rerun with `npx tsx scripts/evaluate.ts`.
+
+| Measure | Result |
+|---|---|
+| Briefs returned with the AI reader | 30 of 30 |
+| Lines shown whose quote is not in the request | 0 of 127 |
+| Briefs under 10 seconds | 30 of 30 (median 1.2 s on the server) |
+| Briefs returned with the AI switched off | 30 of 30 |
+| Unit tests | 46 passing (`npm test`) |
+
+What this does not measure: whether each Confirmed line is the right reading of the client's words. It measures that every shown line is really quoted. A hand-labelled accuracy score is planned for Round 3.
+
+A note on honesty: the first run of this set returned 29 of 30. One long request failed because the model spent its reply budget on thinking. Thinking is now switched off for this reading task, which also cut the median time from 4.3 s to 1.2 s.
+
+## Limits
+
+- Hours are planning estimates for one freelancer, not measurements. They are shown as estimates and every figure is editable.
+- Sizing works for website projects. Other kinds of work get a shorter general checklist with no hours.
+- The rules-only reader is cruder than the AI reader, especially for languages other than English.
+
+## Run it locally
+
+```
+git clone https://github.com/oniondas/OnionFork && cd OnionFork
+npm install
+cp .env.example .env    # optional: add a key; without it the rules-only reader is used
+npm run dev
+```
+
+## Technology
+
+React, TypeScript and Vite. The engine is plain TypeScript with four JSON data files. One serverless function on Vercel calls Claude Haiku 5.5. Tests with Vitest. No database, no accounts, no analytics.
+
+## AI tools used
+
+- Claude (Anthropic) was used to write the code and documents in this repository, under Shounak's direction.
+- Claude Haiku 5.5 is the model the product calls at run time to read the request.
+
+## Data and licences
+
+- Test requests marked as job posts come from "Upwork Job Postings Dataset 2024 (50K records)" by asaniczka on Kaggle, licence ODC-By 1.0.
+- Fonts: Bricolage Grotesque, Inter and Newsreader, all under the SIL Open Font License, via Fontsource.
