@@ -1,5 +1,5 @@
 import checklist from '../data/checklist.json'
-import type { Brief, Item, RawFinding } from './types'
+import type { Brief, Deliverable, Fork, Item, RawFinding } from './types'
 import { lock, type Decision } from './quotelock'
 import { findVague } from './vague'
 import { buildFork, rankQuestions } from './fork'
@@ -23,24 +23,30 @@ export function decisionsFor(type: string): Decision[] {
 }
 
 /** Everything after extraction is plain code: the same findings always give the same brief. */
-export function derive(brief: Pick<Brief, 'items' | 'type'>) {
+export function derive(brief: Pick<Brief, 'items' | 'type'>, hours?: Record<string, { floor: number; ceiling: number }>) {
   const decisions = decisionsFor(brief.type)
-  const fork = buildFork(brief.items)
+  const fork = buildFork(brief.items, hours)
   const questions = rankQuestions(brief.items, decisions, fork)
   return { fork, questions }
 }
 
-function deliverablesFrom(items: Item[], brief: ReturnType<typeof derive>) {
-  if (brief.fork) {
-    return brief.fork.rows.map((r) =>
+/** The deliverables checklist. Anything still open is written as "to be confirmed", never guessed. */
+export function deliverablesFrom(items: Item[], fork: Fork | null): Deliverable[] {
+  if (fork) {
+    return fork.rows.map((r) =>
       r.settled
-        ? { text: `${r.label}: ${r.floor.text}`, done: false, tbc: false }
-        : { text: `${r.label}: to be confirmed. Smallest reading: ${r.floor.text}. Largest reading: ${r.ceiling.text}.`, done: false, tbc: true },
+        ? { id: r.id, text: `${r.label}: ${r.floor.text || 'agreed'}`, done: false, tbc: false }
+        : { id: r.id, text: `${r.label}: to be confirmed (from "${r.floor.text}" up to "${r.ceiling.text}")`, done: false, tbc: true },
     )
   }
   return items
     .filter((i) => i.id === 'outcome' || i.id === 'deliverables')
-    .map((i) => ({ text: i.status === 'missing' ? `${i.label}: to be confirmed` : `${i.label}: ${i.value || i.quote}`, done: false, tbc: i.status !== 'confirmed' }))
+    .map((i) => ({
+      id: i.id,
+      text: i.status === 'confirmed' ? `${i.label}: ${i.value || i.quote}` : `${i.label}: to be confirmed`,
+      done: false,
+      tbc: i.status !== 'confirmed',
+    }))
 }
 
 /** Assemble a brief from a request and raw findings. Findings may come from the AI or be left out. */
@@ -60,6 +66,6 @@ export function makeBrief(request: string, findings?: RawFinding[]): Brief {
     vague: findVague(request),
     rejected,
     ...derived,
-    deliverables: deliverablesFrom(items, derived),
+    deliverables: deliverablesFrom(items, derived.fork),
   }
 }

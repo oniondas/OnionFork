@@ -1,122 +1,516 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Brief, Item, Size, Status } from './engine/types'
+import { detectType, makeBrief } from './engine/brief'
+import { rederive } from './engine/edit'
+import { briefText, questionsMessage } from './engine/format'
+import { SAMPLES } from './samples'
+import effort from './data/effort.json'
 
-function App() {
-  const [count, setCount] = useState(0)
+const MAX = 6000
+const KEY = 'onionfork.brief.v1'
+const STATUS: { id: Status; title: string; hint: string }[] = [
+  { id: 'confirmed', title: 'Confirmed', hint: 'The client said it. Each line shows their exact words.' },
+  { id: 'unclear', title: 'Unclear', hint: 'The client mentioned it but did not decide it.' },
+  { id: 'missing', title: 'Missing', hint: 'The request says nothing about it. Nothing is guessed.' },
+]
 
+/** Ask the server for findings. Any failure returns null and the built-in rules take over. */
+async function askModel(request: string, type: string): Promise<{ findings: never[] } | null> {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 12000)
+  try {
+    const res = await fetch('/api/brief', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ request, type }),
+      signal: ctrl.signal,
+    })
+    if (!res.ok) return null
+    const body = await res.json()
+    return Array.isArray(body?.findings) ? body : null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function load(): Brief | null {
+  try {
+    const raw = localStorage.getItem(KEY)
+    const b = raw ? (JSON.parse(raw) as Brief) : null
+    return b && typeof b.request === 'string' && Array.isArray(b.items) ? b : null
+  } catch {
+    return null
+  }
+}
+
+/** The request with the client's quoted words and the vague words marked in place. */
+function Marked({ brief, flash }: { brief: Brief; flash: string | null }) {
+  const parts = useMemo(() => {
+    const t = brief.request
+    const tag: { c?: string; u?: string; v?: string }[] = Array.from({ length: t.length }, () => ({}))
+    for (const i of brief.items) {
+      if (!i.span || i.status === 'missing') continue
+      for (let k = i.span.start; k < i.span.end && k < t.length; k++) tag[k][i.status === 'confirmed' ? 'c' : 'u'] = i.id
+    }
+    for (const v of brief.vague) for (let k = v.span.start; k < v.span.end && k < t.length; k++) tag[k].v = v.why
+    const out: { text: string; c?: string; u?: string; v?: string }[] = []
+    for (let k = 0; k < t.length; k++) {
+      const last = out[out.length - 1]
+      const g = tag[k]
+      if (last && last.c === g.c && last.u === g.u && last.v === g.v) last.text += t[k]
+      else out.push({ text: t[k], ...g })
+    }
+    return out
+  }, [brief.request, brief.items, brief.vague])
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <p className="request-text">
+      {parts.map((p, n) => {
+        const id = p.c ?? p.u
+        if (!id && !p.v) return <span key={n}>{p.text}</span>
+        const cls = [p.c ? 'm-c' : '', p.u ? 'm-u' : '', p.v ? 'm-v' : '', id && id === flash ? 'flash' : ''].join(' ').trim()
+        const title = [p.c ? 'Confirmed' : p.u ? 'Unclear' : '', p.v ? `Vague word. ${p.v}` : ''].filter(Boolean).join('. ')
+        return (
+          <mark key={n} className={cls} data-item={id} title={title}>
+            {p.text}
+          </mark>
+        )
+      })}
+    </p>
   )
 }
 
-export default App
+export default function App() {
+  const [text, setText] = useState('')
+  const [brief, setBriefRaw] = useState<Brief | null>(load)
+  const [past, setPast] = useState<Brief[]>([])
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState('')
+  const [copied, setCopied] = useState('')
+  const [flash, setFlash] = useState<string | null>(null)
+  const top = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    try {
+      if (brief) localStorage.setItem(KEY, JSON.stringify(brief))
+      else localStorage.removeItem(KEY)
+    } catch {
+      /* storage can be off; the page still works */
+    }
+  }, [brief])
+
+  /** Every edit goes through here so it can be undone. */
+  const change = (next: Brief, recompute = true) => {
+    if (brief) setPast((p) => [...p.slice(-39), brief])
+    setBriefRaw(recompute ? rederive(next) : next)
+  }
+  const undo = () => {
+    const last = past[past.length - 1]
+    if (!last) return
+    setPast((p) => p.slice(0, -1))
+    setBriefRaw(last)
+  }
+
+  const run = async (request: string) => {
+    const req = request.trim()
+    if (!req || busy) return
+    setBusy(true)
+    setNote('')
+    const answer = await askModel(req, detectType(req))
+    const made = makeBrief(req, answer?.findings)
+    setPast([])
+    setBriefRaw(made)
+    setBusy(false)
+    if (!answer) setNote('The AI reader was not reachable, so this brief was made by the built-in rules. It is still quoted from the request.')
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  const copy = async (what: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = value
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+    }
+    setCopied(what)
+    setTimeout(() => setCopied(''), 1800)
+  }
+
+  const show = (id: string) => {
+    setFlash(id)
+    document.querySelector(`mark[data-item="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setTimeout(() => setFlash(null), 1600)
+  }
+
+  // A link such as /?sample=1 opens straight on a worked sample.
+  const started = useRef(false)
+  useEffect(() => {
+    const n = new URLSearchParams(location.search).get('sample')
+    const s = n ? SAMPLES[+n - 1] : undefined
+    if (s && !started.current) {
+      started.current = true
+      setText(s.text)
+      run(s.text)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  if (!brief) {
+    return (
+      <main className="start">
+        <header className="brand">
+          <span className="logo">OnionFork</span>
+          <span className="tag">Vague request in. Honest brief out.</span>
+        </header>
+        <h1>Paste the request exactly as the client sent it.</h1>
+        <p className="lede">
+          You get a brief that separates what they confirmed, what is unclear and what is missing, and the questions to ask before you quote. No
+          sign-in.
+        </p>
+        <label htmlFor="req" className="sr">
+          Client request
+        </label>
+        <textarea
+          id="req"
+          value={text}
+          maxLength={MAX}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Hi, I need a website for my shop. It should look modern and be ready soon..."
+          rows={8}
+          autoFocus
+        />
+        <div className="start-row">
+          <button className="primary" disabled={!text.trim() || busy} onClick={() => run(text)}>
+            {busy ? 'Reading the request…' : 'Make the brief'}
+          </button>
+          <span className="count" aria-live="polite">
+            {text.length > MAX * 0.8 ? `${text.length} of ${MAX} characters` : ''}
+          </span>
+        </div>
+        <p className="samples">
+          No request to hand? Try one:{' '}
+          {SAMPLES.map((s) => (
+            <button key={s.name} className="link" disabled={busy} title={s.note} onClick={() => (setText(s.text), run(s.text))}>
+              {s.name}
+            </button>
+          ))}
+        </p>
+        <footer className="foot">
+          A line is only marked Confirmed when it quotes the client's own words. Hours are planning estimates.{' '}
+          <a href="https://github.com/oniondas/OnionFork">How it works</a>
+        </footer>
+      </main>
+    )
+  }
+
+  const b = brief
+  const setItem = (id: string, patch: Partial<Item>) =>
+    change({ ...b, items: b.items.map((i) => (i.id === id ? { ...i, ...patch, edited: true } : i)) })
+  const setHours = (id: string, side: 'floor' | 'ceiling', value: number) => {
+    const base = (effort.hours as Record<string, { floor: number; ceiling: number }>)[id]
+    const cur = { ...base, ...(b.hours?.[id] ?? {}) }
+    const next = { ...cur, [side]: Math.max(0, Math.min(999, Math.round(value) || 0)) }
+    if (next.ceiling < next.floor) next[side === 'floor' ? 'ceiling' : 'floor'] = next[side]
+    change({ ...b, hours: { ...(b.hours ?? {}), [id]: next } })
+  }
+  const top3 = b.questions.filter((q) => q.hours > 0).slice(0, 3)
+  const top3Hours = top3.reduce((s, q) => s + q.hours, 0)
+  const sized = new Set(b.fork?.rows.map((r) => r.id))
+
+  return (
+    <main className="work" ref={top}>
+      <header className="brand">
+        <span className="logo">OnionFork</span>
+        <span className="tools">
+          <button className="link" onClick={undo} disabled={!past.length}>
+            Undo
+          </button>
+          <button className="link" onClick={() => (setPast([]), setBriefRaw(null), setText(b.request))}>
+            New request
+          </button>
+        </span>
+      </header>
+
+      {note && (
+        <p className="note" role="status">
+          {note}
+        </p>
+      )}
+
+      <section className="headline" aria-label="Summary">
+        {b.fork && b.fork.gap > 0 ? (
+          <>
+            <h1>
+              This request could be a <b>{b.fork.floorHours}-hour</b> job or a <b>{b.fork.ceilingHours}-hour</b> job. It does not say which.
+            </h1>
+            {top3.length > 0 && (
+              <p>
+                {top3.length === 1 ? 'One answer' : `${top3.length} answers`} from the client would settle {top3Hours} of the {b.fork.gap} hours in
+                between. They are the first questions below.
+              </p>
+            )}
+          </>
+        ) : b.fork ? (
+          <h1>
+            Every decision that changes the size of this job is settled: about <b>{b.fork.floorHours} hours</b>.
+          </h1>
+        ) : (
+          <>
+            <h1>
+              {b.items.filter((i) => i.status === 'confirmed').length} confirmed, {b.items.filter((i) => i.status === 'unclear').length} unclear,{' '}
+              {b.items.filter((i) => i.status === 'missing').length} missing.
+            </h1>
+            <p>
+              OnionFork sizes website projects today. For other work it still separates what the client said from what they did not, and writes the
+              questions.
+            </p>
+          </>
+        )}
+      </section>
+
+      <div className="cols">
+        <aside className="request" aria-label="Original request">
+          <h2>The request, as sent</h2>
+          <Marked brief={b} flash={flash} />
+          <ul className="legend">
+            <li>
+              <mark className="m-c">solid line</mark> confirmed
+            </li>
+            <li>
+              <mark className="m-u">wavy line</mark> unclear
+            </li>
+            <li>
+              <mark className="m-v">shaded</mark> vague word ({b.vague.length})
+            </li>
+          </ul>
+          {b.rejected.length > 0 && (
+            <p className="small">
+              {b.rejected.length} suggested {b.rejected.length === 1 ? 'line was' : 'lines were'} dropped because the quoted words are not in the
+              request.
+            </p>
+          )}
+          <p className="small">
+            Read by {b.source === 'ai' ? 'an AI model, then checked by code' : 'built-in rules, no AI'}. Checklist: {b.typeLabel}.
+          </p>
+        </aside>
+
+        <div className="brief">
+          {STATUS.map((s) => {
+            const rows = b.items.filter((i) => i.status === s.id)
+            return (
+              <section key={s.id} className={`group g-${s.id}`}>
+                <h2>
+                  {s.title} <span className="n">{rows.length}</span>
+                </h2>
+                <p className="hint">{s.hint}</p>
+                {rows.length === 0 && <p className="empty">Nothing here.</p>}
+                <ul>
+                  {rows.map((i) => (
+                    <li key={i.id} className="item">
+                      <div className="item-head">
+                        <span className="label">{i.label}</span>
+                        <label className="move">
+                          <span className="sr">Status of {i.label}</span>
+                          <select
+                            value={i.status}
+                            onChange={(e) => setItem(i.id, { status: e.target.value as Status, size: i.size ?? 'middle' })}
+                          >
+                            <option value="confirmed">Confirmed</option>
+                            <option value="unclear">Unclear</option>
+                            <option value="missing">Missing</option>
+                          </select>
+                        </label>
+                      </div>
+                      {i.quote && i.status !== 'missing' ? (
+                        <button className="quote" onClick={() => show(i.id)} title="Show this in the request">
+                          “{i.quote}”
+                        </button>
+                      ) : i.status === 'confirmed' ? (
+                        <span className="byyou">Confirmed by you, not quoted from the request</span>
+                      ) : null}
+                      <div className="item-edit">
+                        <label>
+                          <span className="sr">{i.status === 'confirmed' ? 'What was agreed' : 'Working assumption'} for {i.label}</span>
+                          <input
+                            value={i.value}
+                            placeholder={i.status === 'confirmed' ? 'What was agreed' : 'To be confirmed. Type the answer when you have it.'}
+                            onChange={(e) => setItem(i.id, { value: e.target.value })}
+                          />
+                        </label>
+                        {i.status === 'confirmed' && sized.has(i.id) && (
+                          <label>
+                            <span className="sr">Size of {i.label}</span>
+                            <select value={i.size ?? 'middle'} onChange={(e) => setItem(i.id, { size: e.target.value as Size })}>
+                              <option value="floor">Small end</option>
+                              <option value="middle">In between</option>
+                              <option value="ceiling">Large end</option>
+                            </select>
+                          </label>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          })}
+
+          <section className="questions">
+            <h2>Questions for the client</h2>
+            <p className="hint">In order of how much of the project each answer settles.</p>
+            <ol>
+              {b.questions.map((q, n) => (
+                <li key={q.id}>
+                  <textarea
+                    rows={2}
+                    aria-label={`Question ${n + 1}`}
+                    value={q.text}
+                    onChange={(e) => change({ ...b, questions: b.questions.map((x, k) => (k === n ? { ...x, text: e.target.value, edited: true } : x)) }, false)}
+                  />
+                  <div className="q-meta">
+                    <span>{q.hours > 0 ? `Settles ${q.hours} h. ` : ''}{q.why}</span>
+                    <button
+                      className="x"
+                      aria-label={`Remove question ${n + 1}`}
+                      onClick={() => change({ ...b, removed: [...(b.removed ?? []), `q:${q.id}`], questions: b.questions.filter((_, k) => k !== n) }, false)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <button
+              className="link"
+              onClick={() =>
+                change({ ...b, questions: [...b.questions, { id: `custom-${Date.now()}`, text: '', why: '', hours: 0, status: 'missing', custom: true }] }, false)
+              }
+            >
+              Add a question
+            </button>
+          </section>
+          <section className="deliver">
+            <h2>Deliverables checklist</h2>
+            <p className="hint">Open points stay written as to be confirmed until the client answers.</p>
+            <ul>
+              {b.deliverables.map((d, n) => (
+                <li key={d.id}>
+                  <input
+                    type="checkbox"
+                    checked={d.done}
+                    aria-label={`Done: ${d.text}`}
+                    onChange={(e) => change({ ...b, deliverables: b.deliverables.map((x, k) => (k === n ? { ...x, done: e.target.checked } : x)) }, false)}
+                  />
+                  <textarea
+                    rows={1}
+                    className={d.tbc ? 'tbc' : ''}
+                    aria-label={`Deliverable ${n + 1}`}
+                    value={d.text}
+                    onChange={(e) =>
+                      change({ ...b, deliverables: b.deliverables.map((x, k) => (k === n ? { ...x, text: e.target.value, edited: true } : x)) }, false)
+                    }
+                  />
+                  <button
+                    className="x"
+                    aria-label={`Remove deliverable ${n + 1}`}
+                    onClick={() => change({ ...b, removed: [...(b.removed ?? []), `d:${d.id}`], deliverables: b.deliverables.filter((_, k) => k !== n) }, false)}
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              className="link"
+              onClick={() => change({ ...b, deliverables: [...b.deliverables, { id: `custom-${Date.now()}`, text: '', done: false, tbc: false, custom: true }] }, false)}
+            >
+              Add a deliverable
+            </button>
+          </section>
+
+          {b.fork && (
+            <section className="fork">
+              <h2>Two honest readings</h2>
+              <p className="hint">
+                Smallest and largest version of each open decision. Hours are planning estimates for one freelancer. Change any number to match how you
+                work.
+              </p>
+              <div className="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Decision</th>
+                      <th scope="col">Smallest reading</th>
+                      <th scope="col">Largest reading</th>
+                      <th scope="col" className="num">
+                        Gap
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.fork.rows.map((r) => (
+                      <tr key={r.id} className={r.settled ? 'settled' : ''}>
+                        <th scope="row">
+                          {r.label}
+                          {r.argument && <span className="argue">If nobody asks: {r.argument}</span>}
+                        </th>
+                        {r.settled ? (
+                          <td colSpan={2}>
+                            Settled: {r.floor.text || 'agreed'} <span className="h">{r.floor.hours} h</span>
+                          </td>
+                        ) : (
+                          <>
+                            <td>
+                              {r.floor.text}
+                              <label className="hours">
+                                <span className="sr">Hours for the smallest reading of {r.label}</span>
+                                <input type="number" min={0} max={999} value={r.floor.hours} onChange={(e) => setHours(r.id, 'floor', +e.target.value)} /> h
+                              </label>
+                            </td>
+                            <td>
+                              {r.ceiling.text}
+                              <label className="hours">
+                                <span className="sr">Hours for the largest reading of {r.label}</span>
+                                <input type="number" min={0} max={999} value={r.ceiling.hours} onChange={(e) => setHours(r.id, 'ceiling', +e.target.value)} /> h
+                              </label>
+                            </td>
+                          </>
+                        )}
+                        <td className="num">{r.gap ? `${r.gap} h` : 'none'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Whole project</th>
+                      <td>{b.fork.floorHours} h</td>
+                      <td>{b.fork.ceilingHours} h</td>
+                      <td className="num">{b.fork.gap} h</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+          )}
+
+        </div>
+      </div>
+
+      <div className="copybar" role="group" aria-label="Copy">
+        <button className="primary" onClick={() => copy('brief', briefText(b))}>
+          {copied === 'brief' ? 'Copied' : 'Copy brief'}
+        </button>
+        <button onClick={() => copy('questions', questionsMessage(b))}>{copied === 'questions' ? 'Copied' : 'Copy questions as a message'}</button>
+        <button onClick={() => copy('md', briefText(b, true))}>{copied === 'md' ? 'Copied' : 'Copy as Markdown'}</button>
+        <span className="sr" aria-live="polite">
+          {copied ? 'Copied to the clipboard' : ''}
+        </span>
+      </div>
+    </main>
+  )
+}

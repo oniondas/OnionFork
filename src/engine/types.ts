@@ -64,6 +64,8 @@ export interface Question {
   why: string
   hours: number
   status: Status
+  edited?: boolean
+  custom?: boolean
 }
 
 export interface Brief {
@@ -76,5 +78,18 @@ export interface Brief {
   rejected: Rejection[]
   fork: Fork | null
   questions: Question[]
-  deliverables: { text: string; done: boolean; tbc: boolean }[]
+  deliverables: Deliverable[]
+  /** hours the person changed, by decision id */
+  hours?: Record<string, { floor: number; ceiling: number }>
+  /** ids of questions and deliverables the person removed */
+  removed?: string[]
+}
+
+export interface Deliverable {
+  id: string
+  text: string
+  done: boolean
+  tbc: boolean
+  edited?: boolean
+  custom?: boolean
 }
