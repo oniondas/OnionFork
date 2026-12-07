@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Brief, Item, Size, Status } from './engine/types'
+import type { Brief, Item, RawFinding, Size, Status } from './engine/types'
 import { detectType, makeBrief } from './engine/brief'
 import { rederive } from './engine/edit'
 import { briefText, questionsMessage } from './engine/format'
 import { SAMPLES } from './samples'
 import effort from './data/effort.json'
+import { askOwn, connectOpenRouter, finishConnect, ownKey, setOwnKey } from './byok'
 
 const MAX = 6000
 const KEY = 'onionfork.brief.v1'
@@ -15,7 +16,7 @@ const STATUS: { id: Status; title: string; hint: string }[] = [
 ]
 
 /** Ask the server for findings. Any failure returns null and the built-in rules take over. */
-async function askModel(request: string, type: string): Promise<{ findings: never[] } | null> {
+async function askModel(request: string, type: string): Promise<{ findings: RawFinding[] } | null> {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 12000)
   try {
@@ -89,7 +90,29 @@ export default function App() {
   const [note, setNote] = useState('')
   const [copied, setCopied] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
+  const [own, setOwn] = useState<string | null>(ownKey)
+  const [pasting, setPasting] = useState(false)
   const top = useRef<HTMLDivElement>(null)
+  const [theme, setTheme] = useState<string>(() => {
+    try {
+      return localStorage.getItem('onionfork.theme') ?? 'dark'
+    } catch {
+      return 'dark'
+    }
+  })
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('onionfork.theme', theme)
+    } catch {
+      /* fine */
+    }
+  }, [theme])
+  const themeButton = (
+    <button className="link quiet" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+    </button>
+  )
 
   useEffect(() => {
     try {
@@ -117,12 +140,17 @@ export default function App() {
     if (!req || busy) return
     setBusy(true)
     setNote('')
-    const answer = await askModel(req, detectType(req))
+    const type = detectType(req)
+    const key = ownKey()
+    // With your own OpenRouter account the request goes from this browser straight to OpenRouter.
+    const mine = key ? await askOwn(req, type, key) : null
+    const answer = (mine ?? (await askModel(req, type))) as { findings: RawFinding[] } | null
     const made = makeBrief(req, answer?.findings)
     setPast([])
     setBriefRaw(made)
     setBusy(false)
     if (!answer) setNote('The AI reader was not reachable, so this brief was made by the built-in rules. It is still quoted from the request.')
+    else if (key && !mine) setNote('Your OpenRouter account did not answer (it may have no credits), so the standard reader was used this time.')
     requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 
@@ -147,6 +175,15 @@ export default function App() {
     setTimeout(() => setFlash(null), 1600)
   }
 
+  // Returning from OpenRouter's sign-in: swap the one-time code for a key kept in this browser.
+  useEffect(() => {
+    finishConnect().then((ok) => {
+      if (ok === null) return
+      setOwn(ownKey())
+      setNote(ok ? '' : 'OpenRouter did not return a key. Nothing was changed.')
+    })
+  }, [])
+
   // A link such as /?sample=1 opens straight on a worked sample.
   const started = useRef(false)
   useEffect(() => {
@@ -165,13 +202,20 @@ export default function App() {
       <main className="start">
         <header className="brand">
           <span className="logo">OnionFork</span>
-          <span className="tag">Vague request in. Honest brief out.</span>
+          <span className="tools">{themeButton}</span>
         </header>
-        <h1>Paste the request exactly as the client sent it.</h1>
+        <h1>
+          A client sent you a vague request. <em>Find out what they actually said.</em>
+        </h1>
         <p className="lede">
-          You get a brief that separates what they confirmed, what is unclear and what is missing, and the questions to ask before you quote. No
-          sign-in.
+          Paste it below, exactly as it arrived. In a few seconds you get a brief you can edit and send: what they confirmed, what is unclear, what is
+          missing, and the questions to ask before you quote. Free, no sign-in.
         </p>
+        <ol className="steps">
+          <li>Paste the request</li>
+          <li>Check and edit the brief</li>
+          <li>Copy it, or copy the questions</li>
+        </ol>
         <label htmlFor="req" className="sr">
           Client request
         </label>
@@ -200,6 +244,47 @@ export default function App() {
             </button>
           ))}
         </p>
+        {note && (
+          <p className="note" role="status">
+            {note}
+          </p>
+        )}
+        <div className="own">
+          {own ? (
+            <p>
+              Using your own OpenRouter account. Requests go from this browser straight to OpenRouter and are billed to you.{' '}
+              <button className="link" onClick={() => (setOwnKey(null), setOwn(null))}>
+                Disconnect
+              </button>
+            </p>
+          ) : (
+            <p>
+              Optional: prefer your own AI account? Requests then go from your browser straight to OpenRouter, on your key, and never pass through
+              our server.{' '}
+              <button className="link" onClick={() => connectOpenRouter()}>
+                Connect OpenRouter
+              </button>{' '}
+              <button className="link" onClick={() => setPasting(!pasting)}>
+                Paste a key instead
+              </button>
+            </p>
+          )}
+          {pasting && !own && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const v = String(new FormData(e.currentTarget).get('key') ?? '').trim()
+                if (v) (setOwnKey(v), setOwn(v), setPasting(false))
+              }}
+            >
+              <label htmlFor="orkey" className="sr">
+                OpenRouter API key
+              </label>
+              <input id="orkey" name="key" type="password" autoComplete="off" placeholder="sk-or-..." />
+              <button type="submit">Use this key</button>
+            </form>
+          )}
+        </div>
         <footer className="foot">
           A line is only marked Confirmed when it quotes the client's own words. Hours are planning estimates.{' '}
           <a href="https://github.com/oniondas/OnionFork">How it works</a>
@@ -227,6 +312,7 @@ export default function App() {
       <header className="brand">
         <span className="logo">OnionFork</span>
         <span className="tools">
+          {themeButton}
           <button className="link" onClick={undo} disabled={!past.length}>
             Undo
           </button>
@@ -273,6 +359,35 @@ export default function App() {
         )}
       </section>
 
+      {b.fork && (
+        <div className="range" role="img" aria-label={`Smallest reading ${b.fork.floorHours} hours, largest reading ${b.fork.ceilingHours} hours`}>
+          <div className="range-track">
+            <span
+              className="range-fill"
+              style={{ left: `${(b.fork.floorHours / Math.max(b.fork.ceilingHours, 1)) * 100}%`, right: 0 }}
+            />
+          </div>
+          <div className="range-labels">
+            <span>0 h</span>
+            <span style={{ left: `${(b.fork.floorHours / Math.max(b.fork.ceilingHours, 1)) * 100}%` }}>smallest reading, {b.fork.floorHours} h</span>
+            <span>largest reading, {b.fork.ceilingHours} h</span>
+          </div>
+        </div>
+      )}
+      <nav className="counts" aria-label="Sections">
+        {STATUS.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className={`c-${s.id}`}>
+            <b>{b.items.filter((i) => i.status === s.id).length}</b> {s.title.toLowerCase()}
+          </a>
+        ))}
+        <a href="#questions">
+          <b>{b.questions.length}</b> questions
+        </a>
+        <a href="#deliverables">
+          <b>{b.deliverables.length}</b> deliverables
+        </a>
+      </nav>
+
       <div className="cols">
         <aside className="request" aria-label="Original request">
           <h2>The request, as sent</h2>
@@ -303,7 +418,7 @@ export default function App() {
           {STATUS.map((s) => {
             const rows = b.items.filter((i) => i.status === s.id)
             return (
-              <section key={s.id} className={`group g-${s.id}`}>
+              <section key={s.id} id={s.id} className={`group g-${s.id}`}>
                 <h2>
                   {s.title} <span className="n">{rows.length}</span>
                 </h2>
@@ -360,7 +475,7 @@ export default function App() {
             )
           })}
 
-          <section className="questions">
+          <section className="questions" id="questions">
             <h2>Questions for the client</h2>
             <p className="hint">In order of how much of the project each answer settles.</p>
             <ol>
@@ -394,7 +509,7 @@ export default function App() {
               Add a question
             </button>
           </section>
-          <section className="deliver">
+          <section className="deliver" id="deliverables">
             <h2>Deliverables checklist</h2>
             <p className="hint">Open points stay written as to be confirmed until the client answers.</p>
             <ul>

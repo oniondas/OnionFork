@@ -28,6 +28,7 @@ Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10
 | Editable | Every line, status, hour figure, question and deliverable. Undo. Edits survive a reload |
 | Copyable | Plain text, Markdown, or only the questions as a ready message |
 | No login | Nothing to sign up for. The brief is kept in your browser only |
+| Dark and light | Dark by default, with a light switch. Both keep readable contrast |
 
 ## The idea: two honest readings
 
@@ -91,6 +92,12 @@ Same 30 requests, same model. The baseline is the model given only "Write a proj
 | Length, median words | 807 | 556 | 568 |
 
 In short: the plain brief takes about nine times longer, costs about five times more, and in 25 of 30 cases writes in at least one feature the client never asked for. The rules-only path costs nothing and answers in under a millisecond. These are pattern counts, not a human quality score, and a plain brief's additions can be useful suggestions; the difference is that OnionFork marks them as open instead of writing them in.
+
+## Optional: use your own AI account
+
+The default needs no sign-in. A person who prefers their own account can press **Connect OpenRouter** on the first screen (OpenRouter's sign-in, OAuth with PKCE) or paste an OpenRouter key. The key is kept only in that browser and sent only to openrouter.ai; the request then goes from the browser straight to OpenRouter and never passes through this project's server, so it costs the host nothing. If the account does not answer, the standard reader is used and the page says so. Code: `src/byok.ts`.
+
+Tested so far: the call and reply handling, from Node with a no-charge model. The paid model path and the sign-in redirect need a hosted address and an account with credits, and are checked on the live link.
 
 ## Limits
 
