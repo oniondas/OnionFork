@@ -10,6 +10,24 @@ Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10
 
 ![The brief screen](docs/brief.png)
 
+## Why this, and not a prompt
+
+Asking an AI model to "write a brief" is the obvious build. On the same model and the same 30 requests, that is what we measured against ([tests/BENCHMARK.md](tests/BENCHMARK.md)):
+
+| | Plain AI brief | OnionFork |
+|---|---|---|
+| Writes in a feature the client never asked for | 25 of 30 | 1 of 30 |
+| Quoted phrases that are not in the request | 7 | 0 (of 62) |
+| Separates confirmed, unclear and missing | 0 of 30 | 30 of 30 |
+| Time, median | 10.3 s | 1.1 s |
+| Cost per 1,000 briefs | Rs 91 | Rs 17 (rules only: free) |
+
+1. **The AI only points; code decides.** The model returns a status and a quote for each decision. Code keeps a line only if the quote is really in the request ([quote-lock](#the-two-algorithms-that-matter)), so a brief cannot put words in the client's mouth.
+2. **Missing is decided by a fixed checklist,** not by asking a model what is missing. It does not change between runs.
+3. **Vagueness becomes a number.** Each open decision gets a smallest and largest honest answer, so the same request reads as, for example, 17 hours or 147 hours. Client questions are ranked by the hours their answer settles. This is the "cone of uncertainty" from software estimation and value of information from decision theory, applied to one message.
+4. **It still works with AI switched off,** with a rules reader in under 2 ms at no cost.
+5. **You can watch it,** live: the reading streams with every quote checked as it arrives, and a race runs the plain AI brief beside it.
+
 ## Try it in 30 seconds
 
 1. Open https://onionfork.vercel.app. There is no sign-in.
