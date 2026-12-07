@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Brief, Item, RawFinding, Size, Status, TraceEvent } from './engine/types'
 import { decisionsFor } from './engine/brief'
 import { rulesExtract } from './engine/rules'
-import { locate } from './engine/text'
+import { find, mask } from './engine/text'
 import { streamModel } from './stream'
 import { Live, type LiveState } from './Live'
 import { Race } from './Race'
@@ -198,10 +198,10 @@ export default function App() {
     const label = (id: string) => decisions.find((d) => d.id === id)?.label ?? id
     const toEvent = (f: RawFinding, t: number): TraceEvent => {
       const quote = typeof f.quote === 'string' ? f.quote : ''
-      const span = quote ? locate(req, quote) : null
+      const span = quote ? find(req, quote) : null
       const known = decisions.some((d) => d.id === f.id)
       const verdict = f.status === 'absent' ? 'absent' : !known || !span ? 'dropped' : f.status === 'stated' ? 'confirmed' : 'unclear'
-      return { t: Math.round(t), id: String(f.id), label: label(String(f.id)), status: f.status, quote, verdict, span: span ?? undefined }
+      return { t: Math.round(t), id: String(f.id), label: label(String(f.id)), status: f.status, quote: span ? req.slice(span.start, span.end) : quote, verdict, span: span ?? undefined }
     }
     const t0 = performance.now()
     const events: TraceEvent[] = []
@@ -215,7 +215,7 @@ export default function App() {
     const key = ownKey()
     if (key) {
       // With your own OpenRouter account the request goes from this browser straight to OpenRouter.
-      const mine = await askOwn(req, type, key)
+      const mine = await askOwn(mask(req), type, key)
       if (mine) {
         findings = mine.findings as RawFinding[]
         source = 'own'
@@ -225,7 +225,7 @@ export default function App() {
     }
     if (!findings) {
       setLive((l) => l && { ...l, source: 'ai' })
-      findings = await streamModel(req, type, (f) => {
+      findings = await streamModel(mask(req), type, (f) => {
         events.push(toEvent(f, performance.now() - t0))
         setLive((l) => l && { ...l, events: [...events] })
       })

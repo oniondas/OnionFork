@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="900" height="248" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="900" height="248" fill="#fff"/>
+<text x="10" y="24" font-size="15" font-weight="700" fill="#111">Time per brief, median</text>
+<text x="10" y="42" font-size="11.5" fill="#8a8a8a">seconds, lower is better</text>
+<text x="10" y="81" font-size="11.5" fill="#8a8a8a">Plain AI brief</text>
+<line x1="122" y1="77" x2="286" y2="77" stroke="#d8d8d8"/>
+<rect x="122" y="64" width="164.0" height="26" rx="2" fill="#111"/>
+<text x="280.0" y="81" font-size="12" font-weight="600" text-anchor="end" fill="#fff">10.3 s</text>
+<text x="10" y="127" font-size="11.5" fill="#111">OnionFork, AI</text>
+<line x1="122" y1="123" x2="286" y2="123" stroke="#d8d8d8"/>
+<rect x="122" y="110" width="17.9" height="26" rx="2" fill="#a3195b"/>
+<text x="145.9" y="127" font-size="12" font-weight="600" text-anchor="start" fill="#111">1.1 s</text>
+<text x="10" y="173" font-size="11.5" fill="#111">OnionFork, rules</text>
+<line x1="122" y1="169" x2="286" y2="169" stroke="#d8d8d8"/>
+<rect x="122" y="156" width="3.0" height="26" rx="2" fill="#a3195b"/>
+<text x="131.0" y="173" font-size="12" font-weight="600" text-anchor="start" fill="#111">0.46 ms</text>
+<text x="320" y="24" font-size="15" font-weight="700" fill="#111">Cost per 1,000 briefs</text>
+<text x="320" y="42" font-size="11.5" fill="#8a8a8a">rupees, lower is better</text>
+<text x="320" y="81" font-size="11.5" fill="#8a8a8a">Plain AI brief</text>
+<line x1="432" y1="77" x2="596" y2="77" stroke="#d8d8d8"/>
+<rect x="432" y="64" width="164.0" height="26" rx="2" fill="#111"/>
+<text x="590.0" y="81" font-size="12" font-weight="600" text-anchor="end" fill="#fff">Rs 91</text>
+<text x="320" y="127" font-size="11.5" fill="#111">OnionFork, AI</text>
+<line x1="432" y1="123" x2="596" y2="123" stroke="#d8d8d8"/>
+<rect x="432" y="110" width="30.8" height="26" rx="2" fill="#a3195b"/>
+<text x="468.8" y="127" font-size="12" font-weight="600" text-anchor="start" fill="#111">Rs 17</text>
+<text x="320" y="173" font-size="11.5" fill="#111">OnionFork, rules</text>
+<line x1="432" y1="169" x2="596" y2="169" stroke="#d8d8d8"/>
+<text x="438.0" y="173" font-size="12" font-weight="600" text-anchor="start" fill="#111">free</text>
+<text x="630" y="24" font-size="15" font-weight="700" fill="#111">Briefs that add an unasked feature</text>
+<text x="630" y="42" font-size="11.5" fill="#8a8a8a">out of 30, lower is better</text>
+<text x="630" y="81" font-size="11.5" fill="#8a8a8a">Plain AI brief</text>
+<line x1="742" y1="77" x2="906" y2="77" stroke="#d8d8d8"/>
+<rect x="742" y="64" width="136.7" height="26" rx="2" fill="#111"/>
+<text x="872.7" y="81" font-size="12" font-weight="600" text-anchor="end" fill="#fff">25 of 30</text>
+<text x="630" y="127" font-size="11.5" fill="#111">OnionFork, AI</text>
+<line x1="742" y1="123" x2="906" y2="123" stroke="#d8d8d8"/>
+<rect x="742" y="110" width="5.5" height="26" rx="2" fill="#a3195b"/>
+<text x="753.5" y="127" font-size="12" font-weight="600" text-anchor="start" fill="#111">1 of 30</text>
+<text x="630" y="173" font-size="11.5" fill="#111">OnionFork, rules</text>
+<line x1="742" y1="169" x2="906" y2="169" stroke="#d8d8d8"/>
+<text x="748.0" y="173" font-size="12" font-weight="600" text-anchor="start" fill="#111">0 of 30</text>
+<text x="10" y="236" font-size="11" fill="#8a8a8a">Same 30 requests, same model (claude-haiku-5-5). Counted by code: scripts/benchmark.ts. Raw outputs: tests/baseline-briefs.json.</text>
+</svg>

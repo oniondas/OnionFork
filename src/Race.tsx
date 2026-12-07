@@ -3,7 +3,7 @@ import type { RawFinding } from './engine/types'
 import { makeBrief, decisionsFor } from './engine/brief'
 import { briefText } from './engine/format'
 import { flagClaims, measure } from './engine/claims'
-import { locate } from './engine/text'
+import { find, mask } from './engine/text'
 import { streamModel, streamText } from './stream'
 
 interface Side {
@@ -37,9 +37,9 @@ export function Race({ request, type, onBack }: { request: string; type: string;
     setA({ start: t0, end: null, failed: false })
     setB({ start: t0, end: null, failed: false })
     const tick = setInterval(() => live && setNow(performance.now()), 50)
-    const left = streamText({ request, type, baseline: true }, (t) => live && setPlain(t)).then((ok) => live && setA((s) => ({ ...s, end: performance.now(), failed: ok !== true, busy: ok === 'busy' })))
+    const left = streamText({ request: mask(request), type, baseline: true }, (t) => live && setPlain(t)).then((ok) => live && setA((s) => ({ ...s, end: performance.now(), failed: ok !== true, busy: ok === 'busy' })))
     const got: RawFinding[] = []
-    const right = streamModel(request, type, (f) => live && (got.push(f), setFound([...got]))).then((r) => live && setB((s) => ({ ...s, end: performance.now(), failed: r === null })))
+    const right = streamModel(mask(request), type, (f) => live && (got.push(f), setFound([...got]))).then((r) => live && setB((s) => ({ ...s, end: performance.now(), failed: r === null })))
     Promise.all([left, right]).then(() => (clearInterval(tick), live && setNow(performance.now())))
     return () => {
       live = false
@@ -64,7 +64,7 @@ export function Race({ request, type, onBack }: { request: string; type: string;
   const rows = found
     .filter((f) => f.status !== 'absent')
     .map((f) => {
-      const ok = !!(f.quote && locate(request, f.quote)) && decisions.some((d) => d.id === f.id)
+      const ok = !!(f.quote && find(request, f.quote)) && decisions.some((d) => d.id === f.id)
       return { id: f.id, label: decisions.find((d) => d.id === f.id)?.label ?? f.id, quote: f.quote ?? '', verdict: !ok ? 'dropped' : f.status === 'stated' ? 'confirmed' : 'unclear' }
     })
   const done = a.end !== null && b.end !== null

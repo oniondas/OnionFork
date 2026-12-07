@@ -46,6 +46,29 @@ Other tools turn a vague request into one confident brief, which means the tool 
 
 ## How it works
 
+```mermaid
+flowchart LR
+  subgraph B["Your browser"]
+    P["Paste request"] --> M["Mask phones and emails<br/>(same length)"]
+    SR["Stream reader<br/>one finding at a time"] --> QL["Quote-lock<br/>exact match or dropped"]
+    R["Rules reader<br/>no AI, under 2 ms"] -.-> QL
+    QL --> CK["Checklist<br/>Confirmed / Unclear / Missing<br/>+ vague words"]
+    CK --> FK["Fork: Floor vs Ceiling hours<br/>+ ranked questions"]
+    FK --> E["Edit, tick, copy<br/>brief and questions"]
+  end
+  subgraph S["Vercel function api/brief.ts"]
+    F["Rate limit, 6,000 char cap<br/>9 s timeout, one retry"]
+  end
+  subgraph AI["Model"]
+    H["Claude Haiku 5.5<br/>returns id, status, quote only"]
+  end
+  M --> F --> H -- "streamed findings" --> SR
+  M -. "AI down, slow or busy" .-> R
+  M -. "optional: your own OpenRouter key" .-> OR["OpenRouter"] -.-> SR
+```
+
+The model is the only AI step and it decides very little: for each checklist decision it returns a status and a quote. Everything after that is plain TypeScript in the browser, so the same findings always give the same brief.
+
 1. **Checklist.** A fixed list of decisions for the project type (`src/data/checklist.json`). An empty slot is Missing. Nothing is added to fill it.
 2. **Reading.** One call to an AI model returns, for each decision, whether the request states it, touches it vaguely, or says nothing, with a quote (`server/extract.ts`).
 3. **Quote-lock.** Code checks that every quote is a real, unbroken piece of the request. A line that fails is dropped to Missing. The model cannot put words in the client's mouth, because positions are computed by code, never taken from the model (`src/engine/text.ts`, `src/engine/quotelock.ts`).
@@ -55,12 +78,41 @@ Other tools turn a vague request into one confident brief, which means the tool 
 
 Steps 3 to 6 are plain TypeScript running in the browser. The same findings always give the same brief.
 
+### The two algorithms that matter
+
+**Quote-lock** (`src/engine/quotelock.ts`, `src/engine/text.ts`)
+
+```text
+for each decision d on the checklist:
+    f = model finding for d                      # at most one per decision
+    if no f, or f says "absent":       d is Missing
+    span = find(normalise(request), normalise(f.quote))
+           # lower case, straight quotes, one space; masked text has the same positions
+    if span not found:                 d is Missing, and the dropped quote is shown struck out
+    else:                              d is Confirmed (stated) or Unclear (vague)
+                                       quote shown = request[span]  # the client's own characters, never the model's
+```
+
+**Fork and question ranking** (`src/engine/fork.ts`)
+
+```text
+for each decision d:
+    if d is Confirmed:  floor(d) = ceiling(d) = hours for what was agreed   # gap 0
+    else:               floor(d) = smallest honest answer, ceiling(d) = largest (src/data/effort.json)
+Floor = sum floor(d)       Ceiling = sum ceiling(d)       e.g. 17 h vs 147 h for one real request
+
+question value(d) = ceiling(d) - floor(d)      # hours the client's answer would settle
+sort questions by value, then Unclear before Missing, then checklist order
+```
+
+
 ## Reliability
 
 - **If the AI call fails, is slow (12 seconds) or is rate-limited**, the page falls back to a rules-only reader (`src/engine/rules.ts`) and says so. A brief always appears.
 - The model reply is validated; a bad reply gets one retry.
 - Input is capped at 6,000 characters. The server limits calls per visitor and per day.
 - Text in the request that tries to instruct the AI is treated as text. It is one of the test cases.
+- Phone numbers and email addresses are masked in the browser before the request is sent to any AI (`mask` in `src/engine/text.ts`). The mask keeps every position, so quotes still map back to the original words.
 - The API key exists only in the host's environment settings. Nothing about the request is stored on a server.
 
 ### Measured on 30 requests
@@ -82,6 +134,10 @@ A note on honesty: the first run of this set returned 29 of 30. One long request
 ## Benchmark against a plain AI brief
 
 Same 30 requests, same model. The baseline is the model given only "Write a project brief for this client request:" and the request. Every row is counted by code with one rule for all three columns. Method, limits and raw outputs: [tests/BENCHMARK.md](tests/BENCHMARK.md). Rerun with `npx tsx scripts/benchmark.ts`.
+
+![Benchmark: time, cost and unasked features, plain AI brief against OnionFork](docs/benchmark.svg)
+
+The chart is drawn from `tests/benchmark.json` by `scripts/chart.ts`, so it cannot drift from the table.
 
 | Measure | Plain AI brief | OnionFork (AI reader) | OnionFork (rules only, no AI) |
 |---|---|---|---|

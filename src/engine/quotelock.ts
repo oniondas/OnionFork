@@ -1,5 +1,5 @@
 import type { Item, RawFinding, Rejection } from './types'
-import { locate } from './text'
+import { find } from './text'
 
 export interface Decision {
   id: string
@@ -29,7 +29,7 @@ export function lock(
     const missing: Item = { id: d.id, label: d.label, status: 'missing', value: '' }
     if (!f || f.status === 'absent' || (f.status !== 'stated' && f.status !== 'vague')) return missing
     const quote = typeof f.quote === 'string' ? f.quote : ''
-    const span = quote ? locate(request, quote) : null
+    const span = quote ? find(request, quote) : null
     if (!span) {
       rejected.push({
         id: d.id,
