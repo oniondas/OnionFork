@@ -108,6 +108,57 @@ export default function App() {
       /* fine */
     }
   }, [theme])
+  const aiPill = own ? (
+    <span className="ai-pill on">
+      <span className="dot" aria-hidden="true" /> Your AI connected{' '}
+      <button className="link quiet" onClick={() => (setOwnKey(null), setOwn(null))}>
+        Disconnect
+      </button>
+    </span>
+  ) : (
+    <button className="ai-pill" onClick={() => connectOpenRouter()}>
+      <span className="dot" aria-hidden="true" /> Connect your AI
+    </button>
+  )
+  const aiPanel = (
+    <div className="ai-panel">
+      {own ? (
+        <p>
+          <b>Your AI is connected.</b> Requests go from this browser straight to OpenRouter on your own key and never pass through our server.
+        </p>
+      ) : (
+        <>
+          <p>
+            <b>Bring your own AI, optional.</b> Sign in with OpenRouter and the request goes from your browser straight to your account. Your key stays
+            in this browser. Without it, OnionFork still works for free.
+          </p>
+          <div className="ai-actions">
+            <button className="secondary" onClick={() => connectOpenRouter()}>
+              Connect OpenRouter
+            </button>
+            <button className="link" onClick={() => setPasting(!pasting)}>
+              {pasting ? 'Hide key box' : 'Or paste a key'}
+            </button>
+          </div>
+          {pasting && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const v = String(new FormData(e.currentTarget).get('key') ?? '').trim()
+                if (v) (setOwnKey(v), setOwn(v), setPasting(false))
+              }}
+            >
+              <label htmlFor="orkey" className="sr">
+                OpenRouter API key
+              </label>
+              <input id="orkey" name="key" type="password" autoComplete="off" placeholder="sk-or-..." />
+              <button type="submit">Use this key</button>
+            </form>
+          )}
+        </>
+      )}
+    </div>
+  )
   const themeButton = (
     <button className="link quiet" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
       {theme === 'dark' ? 'Light' : 'Dark'}<span className="long"> mode</span>
@@ -202,7 +253,10 @@ export default function App() {
       <main className="start">
         <header className="brand">
           <span className="logo">OnionFork</span>
-          <span className="tools">{themeButton}</span>
+          <span className="tools">
+            {aiPill}
+            {themeButton}
+          </span>
         </header>
         <h1>
           A client sent you a vague request. <em>Find out what they actually said.</em>
@@ -236,6 +290,7 @@ export default function App() {
             {text.length > MAX * 0.8 ? `${text.length} of ${MAX} characters` : ''}
           </span>
         </div>
+        {aiPanel}
         <p className="samples">
           No request to hand? Try one:{' '}
           {SAMPLES.map((s) => (
@@ -249,42 +304,6 @@ export default function App() {
             {note}
           </p>
         )}
-        <div className="own">
-          {own ? (
-            <p>
-              Using your own OpenRouter account. Requests go from this browser straight to OpenRouter and are billed to you.{' '}
-              <button className="link" onClick={() => (setOwnKey(null), setOwn(null))}>
-                Disconnect
-              </button>
-            </p>
-          ) : (
-            <p>
-              Optional: prefer your own AI account? Requests then go from your browser straight to OpenRouter, on your key, and never pass through
-              our server.{' '}
-              <button className="link" onClick={() => connectOpenRouter()}>
-                Connect OpenRouter
-              </button>{' '}
-              <button className="link" onClick={() => setPasting(!pasting)}>
-                Paste a key instead
-              </button>
-            </p>
-          )}
-          {pasting && !own && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                const v = String(new FormData(e.currentTarget).get('key') ?? '').trim()
-                if (v) (setOwnKey(v), setOwn(v), setPasting(false))
-              }}
-            >
-              <label htmlFor="orkey" className="sr">
-                OpenRouter API key
-              </label>
-              <input id="orkey" name="key" type="password" autoComplete="off" placeholder="sk-or-..." />
-              <button type="submit">Use this key</button>
-            </form>
-          )}
-        </div>
         <footer className="foot">
           A line is only marked Confirmed when it quotes the client's own words. Hours are planning estimates.{' '}
           <a href="https://github.com/oniondas/OnionFork">How it works</a>
@@ -312,6 +331,7 @@ export default function App() {
       <header className="brand">
         <span className="logo">OnionFork</span>
         <span className="tools">
+          {aiPill}
           {themeButton}
           <button className="link" onClick={undo} disabled={!past.length}>
             Undo
