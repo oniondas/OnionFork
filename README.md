@@ -6,11 +6,13 @@ Built for the We Code Coders CodeElitePune hackathon, Round 2, problem statement
 
 Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10:00 IST. Every file in this repository was written inside that window. The first commit is the empty project template.
 
+**Live:** https://onionfork.vercel.app (no sign-in). Sample links: [1](https://onionfork.vercel.app/?sample=1), [2](https://onionfork.vercel.app/?sample=2), [3](https://onionfork.vercel.app/?sample=3).
+
 ![The brief screen](docs/brief.png)
 
 ## Try it in 30 seconds
 
-1. Open the live link. There is no sign-in.
+1. Open https://onionfork.vercel.app. There is no sign-in.
 2. Click a sample request, or paste your own and press **Make the brief**.
 3. Edit any line, tick deliverables, then press **Copy brief** or **Copy questions as a message**.
 
