@@ -110,7 +110,7 @@ export default function App() {
   }, [theme])
   const themeButton = (
     <button className="link quiet" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-      {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      {theme === 'dark' ? 'Light' : 'Dark'}<span className="long"> mode</span>
     </button>
   )
 
