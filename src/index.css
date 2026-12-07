@@ -102,7 +102,7 @@ tbody th { font-weight: 600; width: 30%; }
 tfoot th, tfoot td { font-weight: 700; border-top: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
 
 .deliver li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
-.deliver input[type='checkbox'] { width: 18px; height: 18px; margin-top: 6px; accent-color: var(--ink); flex: none; }
+.deliver input[type='checkbox'] { width: 24px; height: 24px; margin-top: 3px; accent-color: var(--ink); flex: none; }
 textarea { border: 0; border-bottom: 1px solid var(--line); padding: 4px 0; resize: none; background: none; width: 100%; field-sizing: content; min-height: 1.6em; }
 .brief textarea:focus { outline: none; border-bottom-color: var(--ink); }
 .tbc { color: var(--soft); }
@@ -114,14 +114,14 @@ textarea { border: 0; border-bottom: 1px solid var(--line); padding: 4px 0; resi
 .questions textarea { font-size: 17px; line-height: 1.45; }
 .q-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--soft); margin-top: 4px; }
 
-.copybar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--ink); padding: 12px 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.copybar { z-index: 10; position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--ink); padding: 12px 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .copybar button { padding: 10px 16px; border: 1px solid var(--ink); background: #fff; border-radius: 4px; font-weight: 600; font-size: 15px; }
 .copybar button.primary { background: var(--ink); color: #fff; }
 .copybar button:not(.primary):hover { background: var(--wash); }
 
 @media (max-width: 860px) {
   main { padding: 16px 16px 150px; }
-  .cols { grid-template-columns: 1fr; gap: 28px; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .request { position: static; max-height: none; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   .tag { display: none; }
   .start h1 { margin-top: 36px; }
