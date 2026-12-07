@@ -1,0 +1,21 @@
+{
+  "note": "Hours are planning estimates for one freelancer. They are a starting point and can be edited in the brief.",
+  "hours": {
+    "work_type": {"floor": 7, "ceiling": 37},
+    "pages": {"floor": 3, "ceiling": 27},
+    "features": {"floor": 1, "ceiling": 30},
+    "look": {"floor": 2, "ceiling": 20},
+    "seo": {"floor": 2, "ceiling": 16},
+    "content": {"floor": 1, "ceiling": 13},
+    "hosting": {"floor": 1, "ceiling": 4}
+  },
+  "argument": {
+    "work_type": "You deliver mockups. The client asks when the site goes live.",
+    "pages": "You build one page. The client asks where the other seven are.",
+    "features": "You add a contact form. The client expected customers to book online.",
+    "look": "You use a template. The client says it looks like everyone else's.",
+    "seo": "You fill in page titles. The client asks why they are not first on Google.",
+    "content": "You wait for text. The client is waiting for you to write it.",
+    "hosting": "You send the files. The client does not know what to do with them."
+  }
+}

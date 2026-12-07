@@ -1,0 +1,9 @@
+{
+  "work_type": {"floor": "Design only: mockups of the pages, no live site", "ceiling": "Design and a working, live website"},
+  "pages": {"floor": "One page", "ceiling": "Eight pages"},
+  "features": {"floor": "A contact form", "ceiling": "Online booking, a status tracker and customer reviews"},
+  "look": {"floor": "A ready template in the client's colours", "ceiling": "A custom design with two concepts to choose from"},
+  "seo": {"floor": "Page titles and descriptions", "ceiling": "Keyword research, local search setup and a Google Business profile"},
+  "content": {"floor": "Client sends all text and photos", "ceiling": "We write the text and source the photos"},
+  "hosting": {"floor": "Client has hosting; we hand over the files", "ceiling": "We set up the domain, hosting and email"}
+}

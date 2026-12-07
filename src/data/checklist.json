@@ -1,0 +1,33 @@
+{
+  "website": {
+    "label": "Website",
+    "detect": ["website", "web site", "landing page", "web page", "webpage", "wordpress", "shopify", "wix", "webflow", "homepage", "site"],
+    "decisions": [
+      {"id": "work_type", "label": "Design only, or design and build", "question": "Do you need only the design (mockups), or the design and a working, live website?", "why": "Building the site is the largest single piece of work."},
+      {"id": "pages", "label": "Number of pages", "question": "Which pages do you need? A list is best (for example Home, Services, Prices, Contact).", "why": "Each page adds design, content and testing time."},
+      {"id": "features", "label": "Features beyond plain pages", "question": "Besides plain pages, what must the site do? For example a contact form, online booking, payments, a status tracker, reviews.", "why": "Features are where small sites quietly become large ones."},
+      {"id": "look", "label": "Look and references", "question": "Can you share two or three websites you like, and say what you like about them?", "why": "Words like modern mean different things to different people."},
+      {"id": "seo", "label": "Search (SEO) scope", "question": "For search, do you want basic page titles and descriptions, or ongoing work such as keyword research and a Google Business profile?", "why": "SEO ranges from one hour of setup to a monthly service."},
+      {"id": "content", "label": "Who supplies text and photos", "question": "Will you send the text and photos, or should we write and source them?", "why": "Waiting for content is the most common cause of delay."},
+      {"id": "hosting", "label": "Domain and hosting", "question": "Do you already have a domain and hosting, or should we set them up?", "why": "It decides who pays the yearly bills and who holds the logins."},
+      {"id": "deadline", "label": "Deadline", "question": "Is there a date the site must be live by, and what happens on that date?", "why": "A real date changes what can be included."},
+      {"id": "budget", "label": "Budget", "question": "What budget range have you set aside for this?", "why": "It tells both sides which version of the project is realistic."},
+      {"id": "revisions", "label": "Revisions and sign-off", "question": "How many rounds of changes are included, and who gives the final approval?", "why": "Without this the project has no agreed end."},
+      {"id": "assets", "label": "Existing brand material", "question": "What do you already have: a logo, brand colours, photos, an old site?", "why": "Missing brand material becomes extra work later."},
+      {"id": "upkeep", "label": "After launch", "question": "After launch, who updates the site and fixes problems?", "why": "Support after launch is rarely discussed and often expected."}
+    ]
+  },
+  "generic": {
+    "label": "General project",
+    "detect": [],
+    "decisions": [
+      {"id": "outcome", "label": "What done looks like", "question": "What exactly should exist when this is finished?", "why": "A project without a finished state cannot be priced."},
+      {"id": "deliverables", "label": "Files or items to hand over", "question": "Which files or items do you expect to receive, and in what format?", "why": "Format surprises cause rework at the end."},
+      {"id": "deadline", "label": "Deadline", "question": "Is there a date this must be ready by, and what happens on that date?", "why": "A real date changes what can be included."},
+      {"id": "budget", "label": "Budget", "question": "What budget range have you set aside for this?", "why": "It tells both sides which version of the project is realistic."},
+      {"id": "revisions", "label": "Revisions and sign-off", "question": "How many rounds of changes are included, and who gives the final approval?", "why": "Without this the project has no agreed end."},
+      {"id": "assets", "label": "What the client supplies", "question": "What will you supply (text, data, logins, examples), and when?", "why": "Work stalls when inputs arrive late."},
+      {"id": "upkeep", "label": "After delivery", "question": "After delivery, do you expect support or changes, and for how long?", "why": "Support is rarely discussed and often expected."}
+    ]
+  }
+}
