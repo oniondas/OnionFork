@@ -69,7 +69,12 @@ export function parseReply(text: string, ids: string[]): Finding[] | null {
   return out
 }
 
-async function ask(request: string, type: string, apiKey: string): Promise<string> {
+export interface Usage {
+  input: number
+  output: number
+}
+
+async function ask(request: string, type: string, apiKey: string): Promise<{ text: string; usage: Usage }> {
   const def = TYPES[type] ?? TYPES.generic
   const list = def.decisions.map((d) => `- ${d.id}: ${d.label}`).join('\n')
   const ctrl = new AbortController()
@@ -89,21 +94,28 @@ async function ask(request: string, type: string, apiKey: string): Promise<strin
       }),
     })
     if (!res.ok) throw new Error(`model service answered ${res.status}`)
-    const body = (await res.json()) as { content?: { type: string; text?: string }[] }
-    return (body.content ?? []).map((c) => c.text ?? '').join('')
+    const body = (await res.json()) as { content?: { type: string; text?: string }[]; usage?: { input_tokens?: number; output_tokens?: number } }
+    return {
+      text: (body.content ?? []).map((c) => c.text ?? '').join(''),
+      usage: { input: body.usage?.input_tokens ?? 0, output: body.usage?.output_tokens ?? 0 },
+    }
   } finally {
     clearTimeout(timer)
   }
 }
 
 /** One call, checked, with one retry. Throws when both attempts fail; the caller then uses the rules. */
-export async function extract(request: string, type: string, apiKey: string): Promise<{ findings: Finding[]; attempts: number }> {
+export async function extract(request: string, type: string, apiKey: string): Promise<{ findings: Finding[]; attempts: number; usage: Usage }> {
   const ids = (TYPES[type] ?? TYPES.generic).decisions.map((d) => d.id)
   let lastError = 'no reply'
+  const usage: Usage = { input: 0, output: 0 }
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const findings = parseReply(await ask(request, type, apiKey), ids)
-      if (findings) return { findings, attempts: attempt }
+      const reply = await ask(request, type, apiKey)
+      usage.input += reply.usage.input
+      usage.output += reply.usage.output
+      const findings = parseReply(reply.text, ids)
+      if (findings) return { findings, attempts: attempt, usage }
       lastError = 'reply was not valid JSON'
     } catch (e) {
       lastError = e instanceof Error ? e.message : String(e)
@@ -152,8 +164,8 @@ export async function handle(input: unknown, who: string, apiKey: string | undef
   if (!allow(who)) return { status: 429, body: { error: 'Too many requests for now.' } }
   const started = Date.now()
   try {
-    const { findings, attempts } = await extract(request, typeof type === 'string' ? type : 'generic', apiKey)
-    return { status: 200, body: { findings, attempts, ms: Date.now() - started, model: MODEL } }
+    const { findings, attempts, usage } = await extract(request, typeof type === 'string' ? type : 'generic', apiKey)
+    return { status: 200, body: { findings, attempts, usage, ms: Date.now() - started, model: MODEL } }
   } catch (e) {
     return { status: 502, body: { error: 'The model did not give a usable answer.', detail: e instanceof Error ? e.message : '' } }
   }

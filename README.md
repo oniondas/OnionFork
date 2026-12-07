@@ -68,6 +68,30 @@ What this does not measure: whether each Confirmed line is the right reading of 
 
 A note on honesty: the first run of this set returned 29 of 30. One long request failed because the model spent its reply budget on thinking. Thinking is now switched off for this reading task, which also cut the median time from 4.3 s to 1.2 s.
 
+## Benchmark against a plain AI brief
+
+Same 30 requests, same model. The baseline is the model given only "Write a project brief for this client request:" and the request. Every row is counted by code with one rule for all three columns. Method, limits and raw outputs: [tests/BENCHMARK.md](tests/BENCHMARK.md). Rerun with `npx tsx scripts/benchmark.ts`.
+
+| Measure | Plain AI brief | OnionFork (AI reader) | OnionFork (rules only, no AI) |
+|---|---|---|---|
+| Briefs returned | 30 of 30 | 30 of 30 | 30 of 30 |
+| Time, median (p50) | 10.3 s | 1.1 s | 0.46 ms |
+| Time, p95 | 15.1 s | 1.5 s | 1.13 ms |
+| Time, slowest | 15.2 s | 1.6 s | 2.44 ms |
+| Tokens per brief, in / out (mean) | 269 / 1967 | 890 / 202 | 0 / 0 |
+| Cost per brief | $0.00101 (Rs 0.091) | $0.00019 (Rs 0.017) | nothing |
+| Cost per 1,000 briefs | $1.01 (Rs 91) | $0.19 (Rs 17) | nothing |
+| Separates confirmed, unclear and missing | 0 of 30 | 30 of 30 | 30 of 30 |
+| Briefs that state a feature the client never mentioned | 25 of 30 (mean 2.8 per brief) | 1 of 30 (mean 0.1 per brief) | 0 of 30 (mean 0.0 per brief) |
+| Briefs that state a number the client never gave | 11 of 30 (mean 0.9 per brief) | 0 of 30 (mean 0.0 per brief) | 0 of 30 (mean 0.0 per brief) |
+| Briefs that set a schedule the client never gave | 11 of 30 | 0 of 30 | 0 of 30 |
+| Quoted phrases really in the request / not in it | 4 / 7 | 62 / 0 | 58 / 0 |
+| Shows two readings of the size | 0 of 30 | 23 of 30 | 23 of 30 |
+| Briefs with client questions (median count) | 26 of 30 (7) | 30 of 30 (8) | 30 of 30 (8) |
+| Length, median words | 807 | 556 | 568 |
+
+In short: the plain brief takes about nine times longer, costs about five times more, and in 25 of 30 cases writes in at least one feature the client never asked for. The rules-only path costs nothing and answers in under a millisecond. These are pattern counts, not a human quality score, and a plain brief's additions can be useful suggestions; the difference is that OnionFork marks them as open instead of writing them in.
+
 ## Limits
 
 - Hours are planning estimates for one freelancer, not measurements. They are shown as estimates and every figure is editable.

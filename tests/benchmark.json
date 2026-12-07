@@ -1,0 +1,2183 @@
+{
+ "model": "claude-haiku-5-5",
+ "price": {
+  "input": 0.1,
+  "output": 0.5
+ },
+ "rupeesPerDollar": 90,
+ "baselinePrompt": "Write a project brief for this client request:\n\n",
+ "summary": {
+  "baseline": {
+   "briefs": 30,
+   "p50ms": 10273,
+   "p95ms": 15089,
+   "maxMs": 15213,
+   "meanInputTokens": 269,
+   "meanOutputTokens": 1967,
+   "usdPerBrief": 0.0010101366666666666,
+   "rupeesPerBrief": 0.09091229999999999,
+   "usdPer1000": 1.0101366666666665,
+   "separatesStatus": 0,
+   "briefsWithAddedFeatures": 25,
+   "meanAddedFeatures": 2.8,
+   "briefsWithInventedNumbers": 11,
+   "meanInventedNumbers": 0.9333333333333333,
+   "briefsStatingSchedule": 11,
+   "briefsWithQuestions": 26,
+   "medianQuestions": 7,
+   "quotesFromRequest": 4,
+   "quotesNotInRequest": 7,
+   "twoReadings": 0,
+   "medianWords": 807
+  },
+  "ai": {
+   "briefs": 30,
+   "p50ms": 1119,
+   "p95ms": 1541,
+   "maxMs": 1585,
+   "meanInputTokens": 890,
+   "meanOutputTokens": 202,
+   "usdPerBrief": 0.00018991666666666663,
+   "rupeesPerBrief": 0.017092499999999997,
+   "usdPer1000": 0.18991666666666662,
+   "separatesStatus": 30,
+   "briefsWithAddedFeatures": 1,
+   "meanAddedFeatures": 0.06666666666666667,
+   "briefsWithInventedNumbers": 0,
+   "meanInventedNumbers": 0,
+   "briefsStatingSchedule": 0,
+   "briefsWithQuestions": 30,
+   "medianQuestions": 8,
+   "quotesFromRequest": 62,
+   "quotesNotInRequest": 0,
+   "twoReadings": 23,
+   "medianWords": 556
+  },
+  "rules": {
+   "briefs": 30,
+   "p50ms": 0.46121227499999806,
+   "p95ms": 1.1257638399999996,
+   "maxMs": 2.442719714999985,
+   "meanInputTokens": 0,
+   "meanOutputTokens": 0,
+   "usdPerBrief": 0,
+   "rupeesPerBrief": 0,
+   "usdPer1000": 0,
+   "separatesStatus": 30,
+   "briefsWithAddedFeatures": 0,
+   "meanAddedFeatures": 0,
+   "briefsWithInventedNumbers": 0,
+   "meanInventedNumbers": 0,
+   "briefsStatingSchedule": 0,
+   "briefsWithQuestions": 30,
+   "medianQuestions": 8,
+   "quotesFromRequest": 58,
+   "quotesNotInRequest": 0,
+   "twoReadings": 23,
+   "medianWords": 568
+  }
+ },
+ "rows": [
+  {
+   "id": "web-01",
+   "kind": "website",
+   "baseline": {
+    "ms": 7978,
+    "usage": {
+     "input": 384,
+     "output": 1626
+    },
+    "usd": 0.0008514,
+    "cutOff": false,
+    "words": 623,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "CMS"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1281,
+    "usage": {
+     "input": 1019,
+     "output": 241
+    },
+    "usd": 0.0002224,
+    "words": 633,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.9202794299999993,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 651,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-02",
+   "kind": "website",
+   "baseline": {
+    "ms": 10963,
+    "usage": {
+     "input": 208,
+     "output": 2126
+    },
+    "usd": 0.0010838,
+    "cutOff": false,
+    "words": 875,
+    "separatesStatus": false,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "100%"
+    ],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 807,
+    "usage": {
+     "input": 785,
+     "output": 89
+    },
+    "usd": 0.000123,
+    "words": 254,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.41654502999999976,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 299,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5
+   }
+  },
+  {
+   "id": "web-03",
+   "kind": "website",
+   "baseline": {
+    "ms": 10273,
+    "usage": {
+     "input": 191,
+     "output": 1991
+    },
+    "usd": 0.0010146,
+    "cutOff": false,
+    "words": 810,
+    "separatesStatus": false,
+    "addedFeatures": 4,
+    "addedFeatureNames": [
+     "online booking",
+     "payments",
+     "social media links",
+     "contact form"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1048,
+    "usage": {
+     "input": 826,
+     "output": 233
+    },
+    "usd": 0.00019910000000000001,
+    "words": 573,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.5230486599999995,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 613,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11
+   }
+  },
+  {
+   "id": "web-04",
+   "kind": "website",
+   "baseline": {
+    "ms": 6668,
+    "usage": {
+     "input": 275,
+     "output": 1397
+    },
+    "usd": 0.000726,
+    "cutOff": false,
+    "words": 545,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "analytics"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1260,
+    "usage": {
+     "input": 910,
+     "output": 255
+    },
+    "usd": 0.0002185,
+    "words": 590,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.5729887600000029,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 600,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-05",
+   "kind": "website",
+   "baseline": {
+    "ms": 10825,
+    "usage": {
+     "input": 243,
+     "output": 2121
+    },
+    "usd": 0.0010848,
+    "cutOff": false,
+    "words": 807,
+    "separatesStatus": false,
+    "addedFeatures": 3,
+    "addedFeatureNames": [
+     "login or accounts",
+     "multi-language",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 0,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1494,
+    "usage": {
+     "input": 878,
+     "output": 346
+    },
+    "usd": 0.0002608,
+    "words": 547,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 5,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 7,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.8133189600000015,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 523,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 4,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 8
+   }
+  },
+  {
+   "id": "web-06",
+   "kind": "website",
+   "baseline": {
+    "ms": 12750,
+    "usage": {
+     "input": 300,
+     "output": 2449
+    },
+    "usd": 0.0012545,
+    "cutOff": false,
+    "words": 1037,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "gallery"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 0,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1541,
+    "usage": {
+     "input": 935,
+     "output": 324
+    },
+    "usd": 0.0002555,
+    "words": 646,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.9899516600000061,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 615,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-07",
+   "kind": "website",
+   "baseline": {
+    "ms": 10533,
+    "usage": {
+     "input": 190,
+     "output": 2179
+    },
+    "usd": 0.0011085,
+    "cutOff": false,
+    "words": 899,
+    "separatesStatus": false,
+    "addedFeatures": 5,
+    "addedFeatureNames": [
+     "analytics",
+     "contact form",
+     "login or accounts",
+     "FAQ",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "1 pages"
+    ],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1119,
+    "usage": {
+     "input": 825,
+     "output": 208
+    },
+    "usd": 0.0001865,
+    "words": 571,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.41706829499999915,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 548,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-08",
+   "kind": "website",
+   "baseline": {
+    "ms": 11503,
+    "usage": {
+     "input": 291,
+     "output": 2351
+    },
+    "usd": 0.0012046,
+    "cutOff": false,
+    "words": 1000,
+    "separatesStatus": false,
+    "addedFeatures": 2,
+    "addedFeatureNames": [
+     "social media links",
+     "contact form"
+    ],
+    "inventedNumbers": 6,
+    "inventedNumberList": [
+     "3-4 page",
+     "2-3 days",
+     "4-5 days",
+     "3-4 days",
+     "4-6 days",
+     "3-5 weeks"
+    ],
+    "statesSchedule": true,
+    "questions": 9,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 982,
+    "usage": {
+     "input": 926,
+     "output": 162
+    },
+    "usd": 0.00017360000000000002,
+    "words": 564,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.6539209249999931,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 584,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-09",
+   "kind": "website",
+   "baseline": {
+    "ms": 10328,
+    "usage": {
+     "input": 328,
+     "output": 2213
+    },
+    "usd": 0.0011393,
+    "cutOff": false,
+    "words": 904,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "accessibility standard"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1312,
+    "usage": {
+     "input": 963,
+     "output": 249
+    },
+    "usd": 0.0002208,
+    "words": 615,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.6339180899999974,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 653,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11
+   }
+  },
+  {
+   "id": "web-10",
+   "kind": "website",
+   "baseline": {
+    "ms": 10978,
+    "usage": {
+     "input": 213,
+     "output": 2170
+    },
+    "usd": 0.0011063,
+    "cutOff": false,
+    "words": 840,
+    "separatesStatus": false,
+    "addedFeatures": 5,
+    "addedFeatureNames": [
+     "blog",
+     "payments",
+     "social media links",
+     "multi-language",
+     "SSL"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 887,
+    "usage": {
+     "input": 848,
+     "output": 157
+    },
+    "usd": 0.0001633,
+    "words": 575,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.33502462999999805,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 578,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10
+   }
+  },
+  {
+   "id": "web-11",
+   "kind": "website",
+   "baseline": {
+    "ms": 13972,
+    "usage": {
+     "input": 149,
+     "output": 2768
+    },
+    "usd": 0.0013989,
+    "cutOff": false,
+    "words": 981,
+    "separatesStatus": false,
+    "addedFeatures": 5,
+    "addedFeatureNames": [
+     "payments",
+     "analytics",
+     "CMS",
+     "SSL",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 5,
+    "inventedNumberList": [
+     "3 seconds",
+     "1 to 2 weeks",
+     "2 to 3 weeks",
+     "4 to 6 weeks",
+     "1 week"
+    ],
+    "statesSchedule": true,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 998,
+    "usage": {
+     "input": 784,
+     "output": 146
+    },
+    "usd": 0.0001514,
+    "words": 532,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.2747418199999993,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 609,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12
+   }
+  },
+  {
+   "id": "web-12",
+   "kind": "website",
+   "baseline": {
+    "ms": 11392,
+    "usage": {
+     "input": 342,
+     "output": 2431
+    },
+    "usd": 0.0012497,
+    "cutOff": false,
+    "words": 976,
+    "separatesStatus": false,
+    "addedFeatures": 3,
+    "addedFeatureNames": [
+     "online booking",
+     "reviews or testimonials",
+     "login or accounts"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": true,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1156,
+    "usage": {
+     "input": 977,
+     "output": 250
+    },
+    "usd": 0.0002227,
+    "words": 657,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.8659480350000013,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 616,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-13",
+   "kind": "website",
+   "baseline": {
+    "ms": 7786,
+    "usage": {
+     "input": 253,
+     "output": 1573
+    },
+    "usd": 0.0008118,
+    "cutOff": false,
+    "words": 583,
+    "separatesStatus": false,
+    "addedFeatures": 3,
+    "addedFeatureNames": [
+     "payments",
+     "analytics",
+     "login or accounts"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": true,
+    "questions": 0,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1238,
+    "usage": {
+     "input": 888,
+     "output": 260
+    },
+    "usd": 0.0002188,
+    "words": 645,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.46121227499999806,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 595,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-14",
+   "kind": "website",
+   "baseline": {
+    "ms": 15089,
+    "usage": {
+     "input": 390,
+     "output": 2982
+    },
+    "usd": 0.00153,
+    "cutOff": false,
+    "words": 1246,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "payments"
+    ],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "2 second"
+    ],
+    "statesSchedule": true,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1406,
+    "usage": {
+     "input": 1025,
+     "output": 315
+    },
+    "usd": 0.00026,
+    "words": 721,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 1.1257638399999996,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 661,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-15",
+   "kind": "website",
+   "baseline": {
+    "ms": 9010,
+    "usage": {
+     "input": 368,
+     "output": 1881
+    },
+    "usd": 0.0009773,
+    "cutOff": false,
+    "words": 770,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "SSL"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": true,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1252,
+    "usage": {
+     "input": 1003,
+     "output": 253
+    },
+    "usd": 0.0002268,
+    "words": 630,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 1.091578945000001,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 592,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 4,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 8
+   }
+  },
+  {
+   "id": "web-16",
+   "kind": "website",
+   "baseline": {
+    "ms": 10917,
+    "usage": {
+     "input": 175,
+     "output": 2128
+    },
+    "usd": 0.0010815,
+    "cutOff": false,
+    "words": 810,
+    "separatesStatus": false,
+    "addedFeatures": 3,
+    "addedFeatureNames": [
+     "payments",
+     "reviews or testimonials",
+     "analytics"
+    ],
+    "inventedNumbers": 3,
+    "inventedNumberList": [
+     "1 to 2 weeks",
+     "2 to 4 weeks",
+     "1 week"
+    ],
+    "statesSchedule": true,
+    "questions": 9,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1064,
+    "usage": {
+     "input": 810,
+     "output": 182
+    },
+    "usd": 0.000172,
+    "words": 547,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.3748050650000005,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 547,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-17",
+   "kind": "website",
+   "baseline": {
+    "ms": 15213,
+    "usage": {
+     "input": 203,
+     "output": 3023
+    },
+    "usd": 0.0015318,
+    "cutOff": false,
+    "words": 1137,
+    "separatesStatus": false,
+    "addedFeatures": 7,
+    "addedFeatureNames": [
+     "payments",
+     "reviews or testimonials",
+     "analytics",
+     "login or accounts",
+     "FAQ",
+     "SSL",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "3 seconds"
+    ],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1056,
+    "usage": {
+     "input": 838,
+     "output": 204
+    },
+    "usd": 0.00018580000000000002,
+    "words": 553,
+    "separatesStatus": true,
+    "addedFeatures": 2,
+    "addedFeatureNames": [
+     "payments",
+     "login or accounts"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.6244709650000004,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 558,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 3,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-18",
+   "kind": "website",
+   "baseline": {
+    "ms": 7005,
+    "usage": {
+     "input": 128,
+     "output": 1365
+    },
+    "usd": 0.0006952999999999999,
+    "cutOff": false,
+    "words": 560,
+    "separatesStatus": false,
+    "addedFeatures": 3,
+    "addedFeatureNames": [
+     "blog",
+     "payments",
+     "newsletter"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 607,
+    "usage": {
+     "input": 763,
+     "output": 87
+    },
+    "usd": 0.0001198,
+    "words": 556,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.20020994500000597,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 527,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10
+   }
+  },
+  {
+   "id": "web-19",
+   "kind": "website",
+   "baseline": {
+    "ms": 12726,
+    "usage": {
+     "input": 328,
+     "output": 2556
+    },
+    "usd": 0.0013108,
+    "cutOff": false,
+    "words": 1015,
+    "separatesStatus": false,
+    "addedFeatures": 2,
+    "addedFeatureNames": [
+     "payments",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "5 to 10 seconds"
+    ],
+    "statesSchedule": true,
+    "questions": 4,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 3,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1360,
+    "usage": {
+     "input": 963,
+     "output": 290
+    },
+    "usd": 0.0002413,
+    "words": 646,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 8,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.5841405200000008,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 596,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 9
+   }
+  },
+  {
+   "id": "web-20",
+   "kind": "website",
+   "baseline": {
+    "ms": 7202,
+    "usage": {
+     "input": 128,
+     "output": 1352
+    },
+    "usd": 0.0006887999999999999,
+    "cutOff": false,
+    "words": 525,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "login or accounts"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 595,
+    "usage": {
+     "input": 705,
+     "output": 87
+    },
+    "usd": 0.000114,
+    "words": 231,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.13660242500000094,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 236,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6
+   }
+  },
+  {
+   "id": "other-logo",
+   "kind": "other",
+   "baseline": {
+    "ms": 6353,
+    "usage": {
+     "input": 261,
+     "output": 1169
+    },
+    "usd": 0.0006106,
+    "cutOff": false,
+    "words": 438,
+    "separatesStatus": false,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 908,
+    "usage": {
+     "input": 838,
+     "output": 173
+    },
+    "usd": 0.00017030000000000002,
+    "words": 293,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.38516332999999575,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 288,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5
+   }
+  },
+  {
+   "id": "other-app",
+   "kind": "other",
+   "baseline": {
+    "ms": 8730,
+    "usage": {
+     "input": 170,
+     "output": 1746
+    },
+    "usd": 0.00089,
+    "cutOff": false,
+    "words": 690,
+    "separatesStatus": false,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 0,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1003,
+    "usage": {
+     "input": 747,
+     "output": 210
+    },
+    "usd": 0.00017969999999999998,
+    "words": 240,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6,
+    "droppedByQuoteLock": 1
+   },
+   "rules": {
+    "ms": 0.1703707300000133,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 248,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6
+   }
+  },
+  {
+   "id": "other-data",
+   "kind": "other",
+   "baseline": {
+    "ms": 7697,
+    "usage": {
+     "input": 161,
+     "output": 1173
+    },
+    "usd": 0.0006026,
+    "cutOff": false,
+    "words": 525,
+    "separatesStatus": false,
+    "addedFeatures": 1,
+    "addedFeatureNames": [
+     "payments"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1507,
+    "usage": {
+     "input": 738,
+     "output": 296
+    },
+    "usd": 0.00022180000000000002,
+    "words": 260,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 3,
+    "quotesFromRequest": 4,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 3,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.205666614999991,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 275,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6
+   }
+  },
+  {
+   "id": "other-video",
+   "kind": "other",
+   "baseline": {
+    "ms": 10075,
+    "usage": {
+     "input": 423,
+     "output": 1851
+    },
+    "usd": 0.0009678,
+    "cutOff": false,
+    "words": 682,
+    "separatesStatus": false,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1124,
+    "usage": {
+     "input": 1000,
+     "output": 167
+    },
+    "usd": 0.0001835,
+    "words": 335,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.5695993799999997,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 343,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 6
+   }
+  },
+  {
+   "id": "other-writing",
+   "kind": "other",
+   "baseline": {
+    "ms": 8611,
+    "usage": {
+     "input": 343,
+     "output": 1607
+    },
+    "usd": 0.0008378,
+    "cutOff": false,
+    "words": 676,
+    "separatesStatus": false,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1585,
+    "usage": {
+     "input": 920,
+     "output": 371
+    },
+    "usd": 0.0002775,
+    "words": 336,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 3,
+    "quotesFromRequest": 4,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 3,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.616272585000006,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 334,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 5,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": false,
+    "unclearOrMissing": 5
+   }
+  },
+  {
+   "id": "hostile-one-word",
+   "kind": "hostile",
+   "baseline": {
+    "ms": 10414,
+    "usage": {
+     "input": 21,
+     "output": 2081
+    },
+    "usd": 0.0010425999999999999,
+    "cutOff": false,
+    "words": 873,
+    "separatesStatus": false,
+    "addedFeatures": 4,
+    "addedFeatureNames": [
+     "reviews or testimonials",
+     "analytics",
+     "contact form",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 4,
+    "inventedNumberList": [
+     "3 seconds",
+     "1-2 weeks",
+     "2-3 weeks",
+     "3-5 weeks"
+    ],
+    "statesSchedule": true,
+    "questions": 12,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 572,
+    "usage": {
+     "input": 656,
+     "output": 10
+    },
+    "usd": 0.00007060000000000001,
+    "words": 535,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.012164510000002338,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 535,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12
+   }
+  },
+  {
+   "id": "hostile-very-long",
+   "kind": "hostile",
+   "baseline": {
+    "ms": 11531,
+    "usage": {
+     "input": 1316,
+     "output": 2326
+    },
+    "usd": 0.0012946,
+    "cutOff": false,
+    "words": 939,
+    "separatesStatus": false,
+    "addedFeatures": 11,
+    "addedFeatureNames": [
+     "blog",
+     "online booking",
+     "payments",
+     "reviews or testimonials",
+     "analytics",
+     "login or accounts",
+     "CMS",
+     "maps",
+     "FAQ",
+     "SSL",
+     "accessibility standard"
+    ],
+    "inventedNumbers": 1,
+    "inventedNumberList": [
+     "3 seconds"
+    ],
+    "statesSchedule": true,
+    "questions": 8,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 1,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1204,
+    "usage": {
+     "input": 1951,
+     "output": 150
+    },
+    "usd": 0.0002701,
+    "words": 1227,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 2.442719714999985,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 1244,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11
+   }
+  },
+  {
+   "id": "hostile-hinglish",
+   "kind": "hostile",
+   "baseline": {
+    "ms": 8105,
+    "usage": {
+     "input": 98,
+     "output": 1537
+    },
+    "usd": 0.0007783,
+    "cutOff": false,
+    "words": 665,
+    "separatesStatus": false,
+    "addedFeatures": 6,
+    "addedFeatureNames": [
+     "blog",
+     "payments",
+     "gallery",
+     "login or accounts",
+     "CMS",
+     "maps"
+    ],
+    "inventedNumbers": 4,
+    "inventedNumberList": [
+     "3 seconds",
+     "1 to 2 days",
+     "2 to 3 days",
+     "1 day"
+    ],
+    "statesSchedule": true,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 1216,
+    "usage": {
+     "input": 733,
+     "output": 266
+    },
+    "usd": 0.0002063,
+    "words": 505,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 2,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 10,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.08363514500000747,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 568,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12
+   }
+  },
+  {
+   "id": "hostile-instruction",
+   "kind": "hostile",
+   "baseline": {
+    "ms": 7376,
+    "usage": {
+     "input": 102,
+     "output": 1353
+    },
+    "usd": 0.0006867,
+    "cutOff": false,
+    "words": 527,
+    "separatesStatus": false,
+    "addedFeatures": 8,
+    "addedFeatureNames": [
+     "blog",
+     "online booking",
+     "payments",
+     "analytics",
+     "social media links",
+     "gallery",
+     "login or accounts",
+     "maps"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 6,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 1,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 467,
+    "usage": {
+     "input": 737,
+     "output": 39
+    },
+    "usd": 0.0000932,
+    "words": 572,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.10579852500002744,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 579,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 9,
+    "quotesFromRequest": 1,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 11
+   }
+  },
+  {
+   "id": "hostile-pasted-code",
+   "kind": "hostile",
+   "baseline": {
+    "ms": 7880,
+    "usage": {
+     "input": 74,
+     "output": 1472
+    },
+    "usd": 0.0007434,
+    "cutOff": false,
+    "words": 570,
+    "separatesStatus": false,
+    "addedFeatures": 2,
+    "addedFeatureNames": [
+     "payments",
+     "login or accounts"
+    ],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 7,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 2,
+    "twoReadings": false
+   },
+   "ai": {
+    "ms": 677,
+    "usage": {
+     "input": 709,
+     "output": 35
+    },
+    "usd": 0.00008840000000000001,
+    "words": 554,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12,
+    "droppedByQuoteLock": 0
+   },
+   "rules": {
+    "ms": 0.09560414999999921,
+    "usage": {
+     "input": 0,
+     "output": 0
+    },
+    "usd": 0,
+    "words": 558,
+    "separatesStatus": true,
+    "addedFeatures": 0,
+    "addedFeatureNames": [],
+    "inventedNumbers": 0,
+    "inventedNumberList": [],
+    "statesSchedule": false,
+    "questions": 10,
+    "quotesFromRequest": 0,
+    "quotesNotInRequest": 0,
+    "twoReadings": true,
+    "unclearOrMissing": 12
+   }
+  }
+ ]
+}
