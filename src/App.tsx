@@ -5,6 +5,7 @@ import { rulesExtract } from './engine/rules'
 import { locate } from './engine/text'
 import { streamModel } from './stream'
 import { Live, type LiveState } from './Live'
+import { Race } from './Race'
 import { detectType, makeBrief } from './engine/brief'
 import { rederive } from './engine/edit'
 import { briefText, questionsMessage } from './engine/format'
@@ -171,6 +172,7 @@ export default function App() {
   }
 
   const [live, setLive] = useState<LiveState | null>(null)
+  const [race, setRace] = useState(false)
   const timers = useRef<number[]>([])
   const skip = useRef<(() => void) | null>(null)
   const clearTimers = () => (timers.current.forEach((t) => clearTimeout(t)), (timers.current = []))
@@ -319,6 +321,18 @@ export default function App() {
           <span className="tools">{themeButton}</span>
         </header>
         <Live live={live} onSkip={() => skip.current?.()} />
+      </main>
+    )
+  }
+
+  if (race && brief) {
+    return (
+      <main className="work">
+        <header className="brand">
+          <span className="logo">OnionFork</span>
+          <span className="tools">{themeButton}</span>
+        </header>
+        <Race request={brief.request} type={brief.type} onBack={() => setRace(false)} />
       </main>
     )
   }
@@ -486,6 +500,9 @@ export default function App() {
         <a href="#deliverables">
           <b>{b.deliverables.length}</b> deliverables
         </a>
+        <button className="secondary race-btn" onClick={() => (setRace(true), window.scrollTo(0, 0))}>
+          Race it against a plain AI brief
+        </button>
       </nav>
 
       <div className="cols">

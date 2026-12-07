@@ -10,6 +10,7 @@ export type { Finding }
  */
 
 const MODEL = 'claude-haiku-5-5'
+export const BASELINE_PROMPT = 'Write a project brief for this client request:\n\n'
 const ATTEMPT_MS = 9000
 
 export interface Usage {
@@ -68,7 +69,7 @@ export async function extract(request: string, type: string, apiKey: string): Pr
 // Limits. Kept in memory, so they hold per running copy of the function:
 // good enough to stop a runaway loop or a casual abuser, and the key itself
 // carries a hard spend limit set in the provider's console.
-const PER_MINUTE = 8
+const PER_MINUTE = 12
 const PER_DAY = 80
 const ALL_PER_DAY = 1500
 const seen = new Map<string, number[]>()
@@ -125,14 +126,14 @@ export async function handleStream(
   start: (status: number) => void,
   write: (text: string) => void,
 ): Promise<void> {
-  const { request, type } = (input ?? {}) as { request?: unknown; type?: unknown }
+  const { request, type, baseline } = (input ?? {}) as { request?: unknown; type?: unknown; baseline?: unknown }
   const fail = (status: number, error: string) => (start(status), write(JSON.stringify({ error })))
   if (typeof request !== 'string' || !request.trim()) return fail(400, 'Send the request text.')
   if (request.length > MAX_CHARS) return fail(413, `The request is longer than ${MAX_CHARS} characters.`)
   if (!apiKey) return fail(503, 'No model key is set on the server.')
   if (!allow(who)) return fail(429, 'Too many requests for now.')
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 15000)
+  const timer = setTimeout(() => ctrl.abort(), baseline ? 28000 : 15000)
   try {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -140,11 +141,12 @@ export async function handleStream(
       headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 1500,
         stream: true,
         thinking: { type: 'disabled' },
-        system: SYSTEM,
-        messages: [{ role: 'user', content: userMessage(request, typeof type === 'string' ? type : 'generic') }],
+        // The race view's opponent: the same model with only a plain request for a brief.
+        ...(baseline
+          ? { max_tokens: 2500, messages: [{ role: 'user', content: BASELINE_PROMPT + request }] }
+          : { max_tokens: 1500, system: SYSTEM, messages: [{ role: 'user', content: userMessage(request, typeof type === 'string' ? type : 'generic') }] }),
       }),
     })
     if (!res.ok || !res.body) return fail(502, `model service answered ${res.status}`)

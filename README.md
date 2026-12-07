@@ -34,6 +34,10 @@ Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10
 
 While the request is read, the screen shows each finding the moment the AI writes it, with the code check's verdict next to it: found in the request (Confirmed or Unclear) or not in the request (dropped, shown struck out). The clock and timings are real; the reply is streamed from the model and checked in the browser as it arrives. **Replay the reading** plays the recorded timings again, four times slower, and says so on screen. In the bakery sample the model once quoted "we need a website ASAP"; the request says "need a website ASAP", so the line was dropped in front of the viewer.
 
+## Race it against a plain AI brief
+
+On any brief, **Race it against a plain AI brief** starts two real streams at the same moment, on the same model: one asked plainly to "write a project brief", one OnionFork. Features and numbers the client never gave are marked in the plain brief as they appear, and a result table compares time, invented features and numbers, and whether confirmed, unclear and missing are separated. It costs one extra AI call (about Rs 0.09). In a run on the bakery sample: plain brief 8.7 s with 4 features and 1 number the client never gave; OnionFork 1.1 s with none.
+
 ## The idea: two honest readings
 
 Other tools turn a vague request into one confident brief, which means the tool has quietly made the client's decisions for them. OnionFork does not choose. For each decision the request leaves open it takes the smallest reasonable answer and the largest reasonable answer, and shows both totals. The sample repair-shop request reads as a 17-hour job or a 147-hour job. The difference between the two is exactly the list of things to ask, so the questions are ranked by the hours each one settles.

@@ -10,7 +10,7 @@ import { performance } from 'node:perf_hooks'
 import { handle } from '../server/extract.ts'
 import { detectType, makeBrief } from '../src/engine/brief.ts'
 import { briefText } from '../src/engine/format.ts'
-import { normalise } from '../src/engine/text.ts'
+import { measure } from '../src/engine/claims.ts'
 import type { RawFinding } from '../src/engine/types.ts'
 
 const KEY = process.env.ANTHROPIC_API_KEY ?? process.env.Claude_api_key ?? ''
@@ -25,44 +25,7 @@ const cost = (u: { input: number; output: number }) => (u.input * PRICE.input + 
 const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.ceil((p / 100) * s.length) - 1)] : 0 }
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0)
 
-// ---- measures, identical for every system -------------------------------------------------
-/** A line is "open" when the text itself marks it as not decided. Open lines are not counted as claims. */
-const OPEN = /to be confirmed|\btbc\b|\btbd\b|to be (?:determined|decided|discussed|defined|provided)|assum|estimate|not (?:specified|stated|provided|mentioned)|not in the request|unclear|\?|\[[^\]]*\]/i
-const FEATURES: [string, RegExp][] = [
-  ['blog', /\bblog\b/i], ['online booking', /\b(?:online )?(?:booking|appointment)s?\b/i], ['payments', /\bpayments?\b|\bcheckout\b/i],
-  ['live chat', /\blive chat\b|\bchat ?bot\b/i], ['newsletter', /\bnewsletter\b/i], ['reviews or testimonials', /\b(?:reviews|testimonials)\b/i],
-  ['analytics', /\banalytics\b/i], ['social media links', /\bsocial media\b/i], ['contact form', /\bcontact form\b/i], ['gallery', /\bgallery\b/i],
-  ['login or accounts', /\b(?:log-?in|user accounts?|sign-?up)\b/i], ['CMS', /\bcms\b|content management/i], ['multi-language', /\bmulti-?lingual\b|\bmultiple languages\b/i],
-  ['maps', /\bgoogle maps?\b|\bmap integration\b/i], ['FAQ', /\bfaq\b/i], ['SSL', /\bssl\b/i], ['accessibility standard', /\bwcag\b/i],
-]
-const NUMBER = /(?:[$₹€£]\s?\d[\d,.]*k?|\b\d+(?:\s?(?:-|–|to)\s?\d+)?\+?\s?(?:weeks?|days?|months?|pages?|hours?|hrs?|rounds?|revisions?|seconds?|%))/gi
-
-function measure(output: string, request: string) {
-  const req = normalise(request).norm
-  const lines = output.split('\n').map((l) => l.trim()).filter(Boolean)
-  const claims = lines.filter((l) => !OPEN.test(l) && !/^(?:>|"|original request)/i.test(l))
-  const body = claims.join('\n')
-  const addedFeatures = FEATURES.filter(([, re]) => re.test(body) && !re.test(request)).map(([n]) => n)
-  const inventedNumbers = [...new Set((body.match(NUMBER) ?? []).map((m) => normalise(m).norm.replace(/[.,]+$/, '')))].filter((m) => {
-    const digits = m.match(/\d[\d,.]*/g) ?? []
-    return !req.includes(m) && !digits.every((d) => new RegExp(`(^|\\D)${d.replace(/[.,]/g, '\\$&')}(\\D|$)`).test(req))
-  })
-  const quoted = [...body.matchAll(/["“]([^"“”\n]{8,200})["”]/g)].map((m) => m[1])
-  const realQuotes = quoted.filter((q) => req.includes(normalise(q).norm)).length
-  return {
-    words: output.split(/\s+/).filter(Boolean).length,
-    separatesStatus: /confirmed/i.test(output) && /unclear|ambiguous|needs clarification/i.test(output) && /missing|not (?:specified|stated|provided)/i.test(output),
-    addedFeatures: addedFeatures.length,
-    addedFeatureNames: addedFeatures,
-    inventedNumbers: inventedNumbers.length,
-    inventedNumberList: inventedNumbers.slice(0, 12),
-    statesSchedule: /\b(?:week|phase|day)s? \d|\b\d+(?:\s?-\s?\d+)? (?:weeks?|business days|working days)\b|timeline:/i.test(body) && !/\b\d+ ?(?:weeks?|days?)\b/i.test(request),
-    questions: lines.filter((l) => /\?\s*$/.test(l)).length,
-    quotesFromRequest: realQuotes,
-    quotesNotInRequest: quoted.length - realQuotes,
-    twoReadings: /smallest (?:honest )?reading|largest (?:honest )?reading/i.test(output),
-  }
-}
+// ---- measures, identical for every system: src/engine/claims.ts ----
 
 // ---- A. baseline ---------------------------------------------------------------------------
 async function baseline(text: string) {

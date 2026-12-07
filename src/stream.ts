@@ -77,3 +77,24 @@ export async function streamModel(request: string, type: string, onFinding: (f: 
     clearTimeout(timer)
   }
 }
+
+/** Stream plain text from the server (used for the race view's plain AI brief). Returns false if it could not start. */
+export async function streamText(body: object, onText: (all: string) => void, signal?: AbortSignal): Promise<boolean | 'busy'> {
+  try {
+    const res = await fetch('/api/brief', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, stream: true }), signal })
+    if (res.status === 429) return 'busy'
+    if (!res.ok || !res.body) return false
+    const reader = res.body.getReader()
+    const dec = new TextDecoder()
+    let all = ''
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      all += dec.decode(value, { stream: true })
+      onText(all)
+    }
+    return true
+  } catch {
+    return false
+  }
+}

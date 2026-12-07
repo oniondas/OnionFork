@@ -215,7 +215,29 @@ textarea { border: 0; border-bottom: 1px solid transparent; padding: 4px 0; resi
 .live-log .sum { display: block; font-size: 15px; color: var(--ink); }
 .live-skip { margin-top: 18px; }
 
+/* race */
+.race-btn { margin-left: auto; padding: 5px 14px; font-size: 14px; border-radius: 999px; }
+.race { padding: 32px 0 40px; }
+.race-head h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; }
+.race-head p { color: var(--soft); max-width: 70ch; margin: 10px 0 26px; }
+.race-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.lane-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.lane .clock { font: 600 24px var(--head); font-variant-numeric: tabular-nums; }
+.lane-stats { font-size: 14px; color: var(--soft); margin: 8px 0 12px; }
+.lane-stats b { color: var(--ink); }
+.plain { white-space: pre-wrap; font-size: 14px; line-height: 1.55; color: var(--soft); max-height: 62vh; overflow: auto; padding-right: 6px; overflow-wrap: anywhere; }
+.claim { background: var(--accent-wash); color: var(--ink); border-bottom: 2px solid var(--accent); border-radius: 2px; }
+.caret { display: inline-block; width: 7px; height: 1em; background: var(--accent); vertical-align: text-bottom; animation: blink 0.6s infinite alternate; }
+.race .live-log .row { grid-template-columns: 22px 1fr; }
+.score { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+.score table { min-width: 460px; }
+.score td { font-variant-numeric: tabular-nums; }
+.race-back { margin-top: 22px; }
+
 @media (max-width: 860px) {
+  .race-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .race-btn { margin-left: 0; }
+  .plain { max-height: 46vh; }
   .live-cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .live-text { font-size: 19px; }
   main { padding: 16px 16px 96px; }
