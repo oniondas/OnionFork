@@ -111,3 +111,67 @@ export async function handle(input: unknown, who: string, apiKey: string | undef
     return { status: 502, body: { error: 'The model did not give a usable answer.', detail: e instanceof Error ? e.message : '' } }
   }
 }
+
+/**
+ * Streaming version for the live view: the model's reply is passed on piece by
+ * piece as it is written, so the browser can check each finding the moment it
+ * is complete. Nothing is invented for the show; the pieces are the real reply.
+ * `start` is called once, before the first byte, with the status to send.
+ */
+export async function handleStream(
+  input: unknown,
+  who: string,
+  apiKey: string | undefined,
+  start: (status: number) => void,
+  write: (text: string) => void,
+): Promise<void> {
+  const { request, type } = (input ?? {}) as { request?: unknown; type?: unknown }
+  const fail = (status: number, error: string) => (start(status), write(JSON.stringify({ error })))
+  if (typeof request !== 'string' || !request.trim()) return fail(400, 'Send the request text.')
+  if (request.length > MAX_CHARS) return fail(413, `The request is longer than ${MAX_CHARS} characters.`)
+  if (!apiKey) return fail(503, 'No model key is set on the server.')
+  if (!allow(who)) return fail(429, 'Too many requests for now.')
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 15000)
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1500,
+        stream: true,
+        thinking: { type: 'disabled' },
+        system: SYSTEM,
+        messages: [{ role: 'user', content: userMessage(request, typeof type === 'string' ? type : 'generic') }],
+      }),
+    })
+    if (!res.ok || !res.body) return fail(502, `model service answered ${res.status}`)
+    start(200)
+    const reader = res.body.getReader()
+    const dec = new TextDecoder()
+    let buf = ''
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buf += dec.decode(value, { stream: true })
+      let nl
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim()
+        buf = buf.slice(nl + 1)
+        if (!line.startsWith('data:')) continue
+        try {
+          const ev = JSON.parse(line.slice(5))
+          if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') write(ev.delta.text)
+        } catch {
+          /* a keep-alive or partial line */
+        }
+      }
+    }
+  } catch (e) {
+    fail(502, e instanceof Error ? e.message : 'stream failed')
+  } finally {
+    clearTimeout(timer)
+  }
+}

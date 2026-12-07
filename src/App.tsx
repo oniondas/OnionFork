@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Brief, Item, RawFinding, Size, Status } from './engine/types'
+import type { Brief, Item, RawFinding, Size, Status, TraceEvent } from './engine/types'
+import { decisionsFor } from './engine/brief'
+import { rulesExtract } from './engine/rules'
+import { locate } from './engine/text'
+import { streamModel } from './stream'
+import { Live, type LiveState } from './Live'
 import { detectType, makeBrief } from './engine/brief'
 import { rederive } from './engine/edit'
 import { briefText, questionsMessage } from './engine/format'
@@ -14,27 +19,6 @@ const STATUS: { id: Status; title: string; hint: string }[] = [
   { id: 'unclear', title: 'Unclear', hint: 'The client mentioned it but did not decide it.' },
   { id: 'missing', title: 'Missing', hint: 'The request says nothing about it. Nothing is guessed.' },
 ]
-
-/** Ask the server for findings. Any failure returns null and the built-in rules take over. */
-async function askModel(request: string, type: string): Promise<{ findings: RawFinding[] } | null> {
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 12000)
-  try {
-    const res = await fetch('/api/brief', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ request, type }),
-      signal: ctrl.signal,
-    })
-    if (!res.ok) return null
-    const body = await res.json()
-    return Array.isArray(body?.findings) ? body : null
-  } catch {
-    return null
-  } finally {
-    clearTimeout(timer)
-  }
-}
 
 function load(): Brief | null {
   try {
@@ -186,23 +170,102 @@ export default function App() {
     setBriefRaw(last)
   }
 
+  const [live, setLive] = useState<LiveState | null>(null)
+  const timers = useRef<number[]>([])
+  const skip = useRef<(() => void) | null>(null)
+  const clearTimers = () => (timers.current.forEach((t) => clearTimeout(t)), (timers.current = []))
+
+  const finish = (made: Brief, source: LiveState['source']) => {
+    clearTimers()
+    skip.current = null
+    setLive(null)
+    setPast([])
+    setBriefRaw(made)
+    setBusy(false)
+    if (source === 'rules') setNote('The AI reader was not reachable, so this brief was made by the built-in rules. It is still quoted from the request.')
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
   const run = async (request: string) => {
     const req = request.trim()
     if (!req || busy) return
     setBusy(true)
     setNote('')
     const type = detectType(req)
+    const decisions = decisionsFor(type)
+    const label = (id: string) => decisions.find((d) => d.id === id)?.label ?? id
+    const toEvent = (f: RawFinding, t: number): TraceEvent => {
+      const quote = typeof f.quote === 'string' ? f.quote : ''
+      const span = quote ? locate(req, quote) : null
+      const known = decisions.some((d) => d.id === f.id)
+      const verdict = f.status === 'absent' ? 'absent' : !known || !span ? 'dropped' : f.status === 'stated' ? 'confirmed' : 'unclear'
+      return { t: Math.round(t), id: String(f.id), label: label(String(f.id)), status: f.status, quote, verdict, span: span ?? undefined }
+    }
+    const t0 = performance.now()
+    const events: TraceEvent[] = []
+    let skipped = false
+    skip.current = () => (skipped = true)
+    setLive({ request: req, type, events: [], elapsed: 0, done: false, source: 'ai' })
+    const tick = window.setInterval(() => setLive((l) => (l && !l.done ? { ...l, elapsed: performance.now() - t0 } : l)), 50)
+
+    let findings: RawFinding[] | null = null
+    let source: LiveState['source'] = 'ai'
     const key = ownKey()
-    // With your own OpenRouter account the request goes from this browser straight to OpenRouter.
-    const mine = key ? await askOwn(req, type, key) : null
-    const answer = (mine ?? (await askModel(req, type))) as { findings: RawFinding[] } | null
-    const made = makeBrief(req, answer?.findings)
-    setPast([])
-    setBriefRaw(made)
-    setBusy(false)
-    if (!answer) setNote('The AI reader was not reachable, so this brief was made by the built-in rules. It is still quoted from the request.')
-    else if (key && !mine) setNote('Your OpenRouter account did not answer (it may have no credits), so the standard reader was used this time.')
-    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    if (key) {
+      // With your own OpenRouter account the request goes from this browser straight to OpenRouter.
+      const mine = await askOwn(req, type, key)
+      if (mine) {
+        findings = mine.findings as RawFinding[]
+        source = 'own'
+        const t = performance.now() - t0
+        events.push(...findings.map((f) => toEvent(f, t)))
+      } else setNote('Your OpenRouter account did not answer (it may have no credits), so the standard reader was used this time.')
+    }
+    if (!findings) {
+      setLive((l) => l && { ...l, source: 'ai' })
+      findings = await streamModel(req, type, (f) => {
+        events.push(toEvent(f, performance.now() - t0))
+        setLive((l) => l && { ...l, events: [...events] })
+      })
+      source = 'ai'
+    }
+    if (!findings) {
+      events.length = 0
+      source = 'rules'
+      const t = performance.now() - t0
+      events.push(...rulesExtract(req, decisions.map((d) => d.id)).map((f) => toEvent(f, t)))
+    }
+    clearInterval(tick)
+    const elapsed = performance.now() - t0
+    setLive({ request: req, type, events: [...events], elapsed, done: true, source })
+    const made = { ...makeBrief(req, source === 'rules' ? undefined : findings ?? undefined), trace: [...events], readMs: Math.round(elapsed) }
+    if (skipped) return finish(made, source)
+    skip.current = () => finish(made, source)
+    timers.current.push(window.setTimeout(() => finish(made, source), 2200))
+  }
+
+  /** Play the recorded reading again, slowed down, with its real timings. */
+  const replay = (b: Brief, slow = 4) => {
+    if (!b.trace) return
+    clearTimers()
+    const base: LiveState = { request: b.request, type: b.type, events: [], elapsed: 0, done: false, source: 'replay', slow }
+    setLive(base)
+    const end = b.readMs ?? Math.max(0, ...b.trace.map((e) => e.t))
+    const t0 = performance.now()
+    const tick = window.setInterval(() => setLive((l) => (l && !l.done ? { ...l, elapsed: (performance.now() - t0) / slow } : l)), 50)
+    b.trace.forEach((e, i) =>
+      timers.current.push(window.setTimeout(() => setLive((l) => l && { ...l, events: b.trace!.slice(0, i + 1) }), e.t * slow)),
+    )
+    const close = () => (clearInterval(tick), clearTimers(), (skip.current = null), setLive(null))
+    timers.current.push(
+      window.setTimeout(() => {
+        clearInterval(tick)
+        setLive((l) => l && { ...l, events: b.trace!, elapsed: end, done: true })
+        skip.current = close
+        timers.current.push(window.setTimeout(close, 2600))
+      }, end * slow + 50),
+    )
+    skip.current = close
   }
 
   const copy = async (what: string, value: string) => {
@@ -247,6 +310,18 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  if (live) {
+    return (
+      <main className="work">
+        <header className="brand">
+          <span className="logo">OnionFork</span>
+          <span className="tools">{themeButton}</span>
+        </header>
+        <Live live={live} onSkip={() => skip.current?.()} />
+      </main>
+    )
+  }
 
   if (!brief) {
     return (
@@ -333,6 +408,11 @@ export default function App() {
         <span className="tools">
           {aiPill}
           {themeButton}
+          {b.trace && b.trace.length > 0 && (
+            <button className="link" onClick={() => replay(b)}>
+              Replay<span className="long"> the reading</span>
+            </button>
+          )}
           <button className="link" onClick={undo} disabled={!past.length}>
             Undo
           </button>

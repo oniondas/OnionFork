@@ -81,6 +81,9 @@ export interface Brief {
   deliverables: Deliverable[]
   /** hours the person changed, by decision id */
   hours?: Record<string, { floor: number; ceiling: number }>
+  /** what happened while the request was read, for the live view and its replay */
+  trace?: TraceEvent[]
+  readMs?: number
   /** ids of questions and deliverables the person removed */
   removed?: string[]
 }
@@ -92,4 +95,15 @@ export interface Deliverable {
   tbc: boolean
   edited?: boolean
   custom?: boolean
+}
+
+/** One finding as it arrived during reading, and what the code check made of it. */
+export interface TraceEvent {
+  t: number
+  id: string
+  label: string
+  status: 'stated' | 'vague' | 'absent'
+  quote: string
+  verdict: 'confirmed' | 'unclear' | 'dropped' | 'absent'
+  span?: Span
 }

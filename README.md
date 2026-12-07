@@ -30,6 +30,10 @@ Build window: Monday 7 December 2026, 10:00 IST to Thursday 10 December 2026, 10
 | No login | Nothing to sign up for. The brief is kept in your browser only |
 | Dark and light | Dark by default, with a light switch. Both keep readable contrast |
 
+## Watch it read
+
+While the request is read, the screen shows each finding the moment the AI writes it, with the code check's verdict next to it: found in the request (Confirmed or Unclear) or not in the request (dropped, shown struck out). The clock and timings are real; the reply is streamed from the model and checked in the browser as it arrives. **Replay the reading** plays the recorded timings again, four times slower, and says so on screen. In the bakery sample the model once quoted "we need a website ASAP"; the request says "need a website ASAP", so the line was dropped in front of the viewer.
+
 ## The idea: two honest readings
 
 Other tools turn a vague request into one confident brief, which means the tool has quietly made the client's decisions for them. OnionFork does not choose. For each decision the request leaves open it takes the smallest reasonable answer and the largest reasonable answer, and shows both totals. The sample repair-shop request reads as a 17-hour job or a 147-hour job. The difference between the two is exactly the list of things to ask, so the questions are ranked by the hours each one settles.
