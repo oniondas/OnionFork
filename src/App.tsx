@@ -505,8 +505,8 @@ export default function App() {
         <button className="primary" onClick={() => copy('brief', briefText(b))}>
           {copied === 'brief' ? 'Copied' : 'Copy brief'}
         </button>
-        <button onClick={() => copy('questions', questionsMessage(b))}>{copied === 'questions' ? 'Copied' : 'Copy questions as a message'}</button>
-        <button onClick={() => copy('md', briefText(b, true))}>{copied === 'md' ? 'Copied' : 'Copy as Markdown'}</button>
+        <button onClick={() => copy('questions', questionsMessage(b))}>{copied === 'questions' ? 'Copied' : <>Copy questions<span className="long"> as a message</span></>}</button>
+        <button onClick={() => copy('md', briefText(b, true))}>{copied === 'md' ? 'Copied' : <><span className="long">Copy as </span>Markdown</>}</button>
         <span className="sr" aria-live="polite">
           {copied ? 'Copied to the clipboard' : ''}
         </span>

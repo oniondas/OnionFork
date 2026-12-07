@@ -30,7 +30,7 @@ for (const [name, w, h] of [['phone', 360, 760], ['laptop', 1366, 768]]) {
   await p.getByRole('button', { name: 'Copy brief' }).click()
   const clip = await p.evaluate(() => navigator.clipboard.readText())
   out[name + '_copy'] = clip.includes('Four pages') && clip.includes('QUESTIONS FOR THE CLIENT')
-  if (name === 'laptop') { out.clip = clip; await p.getByRole('button', { name: 'Copy questions as a message' }).click(); out.msg = await p.evaluate(() => navigator.clipboard.readText()) }
+  if (name === 'laptop') { out.clip = clip; await p.getByRole('button', { name: /Copy questions/ }).click(); out.msg = await p.evaluate(() => navigator.clipboard.readText()) }
   await p.getByRole('button', { name: 'Undo' }).click().catch(() => {})
   // small tap targets
   out[name + '_small'] = await p.evaluate(() => [...document.querySelectorAll('button,select,input,textarea,a')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height < 24 }).map((e) => (e.textContent || e.getAttribute('aria-label') || e.tagName).slice(0, 20) + ':' + Math.round(e.getBoundingClientRect().height)).slice(0, 12))
